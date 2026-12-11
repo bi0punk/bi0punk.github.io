@@ -1,41 +1,5 @@
 [
   {
-    "slug": "road-emprende", "name": "Road Emprende", "category": "SaaS · LegalTech", "status": "EN DESARROLLO", "tags": ["Python", "IA", "Datos"],
-    "summary": "Plataforma que transforma una idea de negocio en un roadmap legal-operativo para emprender formalmente en Chile.",
-    "stack": ["Django", "DRF", "PostgreSQL", "RAG", "Bootstrap"], "metric": "Reglas + normativa oficial",
-    "problem": "Emprendedores chilenos deben interpretar trámites, permisos y organismos distintos según actividad, comuna, instalaciones y riesgos sanitarios.",
-    "solution": "Motor de señales y reglas que clasifica el negocio, detecta obligaciones y genera un roadmap explicado. La capa RAG utiliza fuentes oficiales y complementa las reglas determinísticas sin reemplazarlas.",
-    "architecture": ["Formulario guiado captura idea y señales operativas", "Motor determinístico evalúa permisos y riesgos", "RAG recupera normativa oficial relevante", "API entrega roadmap, alertas y fuentes trazables"],
-    "results": ["Dos flujos: quiero empezar y ya opero", "Rule Studio y cola de revisión", "Diseño extensible por vertical, región y organismo"]
-  },
-  {
-    "slug": "radar-negocios", "name": "Radar Negocios", "category": "Data Product · Prospección", "status": "MVP ESTABLE", "tags": ["Python", "IA", "Datos"],
-    "summary": "Pipeline para descubrir y priorizar negocios locales con oportunidades reales de digitalización.",
-    "stack": ["Flask", "SQLite", "Playwright", "Pandas", "LM Studio"], "metric": "748 negocios analizados",
-    "problem": "La prospección manual consume tiempo y no permite distinguir rápidamente entre negocios sin web, sitios deficientes y oportunidades de alto valor.",
-    "solution": "Pipeline idempotente que recolecta Google Places, deduplica, audita sitios, obtiene PageSpeed y screenshots, clasifica oportunidades y genera propuestas asistidas por un LLM local.",
-    "architecture": ["Recolección paginada y tolerante a fallos", "Normalización y deduplicación en SQLite", "Enriquecimiento web con Playwright y PageSpeed", "Ranking y exportación CSV/JSON"],
-    "results": ["748 registros y 189 categorías", "72,73% de negocios detectados sin web", "Ranking bayesiano y objetivos oro para priorización"]
-  },
-  {
-    "slug": "normativa-rag", "name": "Normativa RIC / DS8", "category": "IA · Recuperación documental", "status": "EVALUADO", "tags": ["Python", "IA", "Datos"],
-    "summary": "Buscador híbrido sobre normativa eléctrica chilena, con OCR, trazabilidad por página y evaluación reproducible.",
-    "stack": ["Python", "OCRmyPDF", "FTS5", "ChromaDB", "RRF"], "metric": "Hit@K 1.0",
-    "problem": "La normativa está distribuida en documentos extensos, escaneados y con estructura irregular, lo que dificulta localizar respuestas técnicas precisas.",
-    "solution": "Pipeline reproducible de descarga, OCR, extracción por página, chunking normativo e indexación dual. La búsqueda híbrida combina FTS5 y vectores mediante Reciprocal Rank Fusion.",
-    "architecture": ["OCR y extracción de 1.049 páginas", "Chunking con metadatos RIC y sección", "Índices FTS5 y ChromaDB", "Fusión RRF y evaluación por consultas"],
-    "results": ["2.164 chunks normativos", "Hit@K=1.0 en configuraciones híbridas", "MRR 0,854 en vector e híbrido seleccionado"]
-  },
-  {
-    "slug": "siger-emergencias", "name": "SIGER Emergencias", "category": "NLP · GeoAnalytics", "status": "PROTOTIPO", "tags": ["Python", "IA", "Datos"],
-    "summary": "Sistema que interpreta reportes ciudadanos, correlaciona incidentes y los visualiza en un mapa operacional en tiempo real.",
-    "stack": ["Python", "Flask", "NLP", "Leaflet", "SQLite"], "metric": "50 escenarios realistas",
-    "problem": "Los reportes de emergencia llegan incompletos, repetidos, con errores y referencias locales ambiguas a través de diferentes canales.",
-    "solution": "Pipeline híbrido que extrae ubicación, personas y peligro; detecta negaciones, correlaciona actualizaciones y mantiene el estado de incidentes dentro de la Región de Atacama.",
-    "architecture": ["Ingesta de mensajes multicanal", "Normalización y extracción de entidades", "Correlación espacial y temporal", "Actualización del mapa y semáforo operacional"],
-    "results": ["Suite de mensajes sucios y contradictorios", "Modelo de incidente actualizable", "Base preparada para WhatsApp, radio y carga manual"]
-  },
-  {
     "slug": "chile-sismos", "name": "Chile Sismos Analytics", "category": "ETL · Observabilidad", "status": "PIPELINE", "tags": ["Python", "Datos", "DevOps"],
     "summary": "Pipeline que recolecta, enriquece y analiza actividad sísmica chilena con contexto meteorológico y temporal.",
     "stack": ["Python", "Flask", "APIs", "SQLite", "Pandas"], "metric": "ETL histórico incremental",

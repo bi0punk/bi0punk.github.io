@@ -11,15 +11,15 @@ def test_homepage_renders():
     client = create_app({"TESTING": True}).test_client()
     response = client.get("/")
     assert response.status_code == 200
-    assert b"Road Emprende" in response.data
+    assert b"Chile Sismos Analytics" in response.data
     assert b"interactive-terminal" in response.data
 
 
 def test_project_detail():
     client = create_app({"TESTING": True}).test_client()
-    response = client.get("/projects/normativa-rag")
+    response = client.get("/projects/chile-sismos")
     assert response.status_code == 200
-    assert b"2.164 chunks" in response.data
+    assert "ETL histórico incremental" in response.get_data(as_text=True)
 
 
 def test_health_and_missing_page():
