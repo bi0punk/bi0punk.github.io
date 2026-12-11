@@ -1,0 +1,31 @@
+---
+title: "Título específico y orientado al problema"
+summary: "Resumen de una o dos frases que explique resultado, alcance y tecnología."
+published: 2026-09-01
+category: "Python"
+tags: [Python, Flask]
+level: "INTERMEDIO"
+type: "Tutorial"
+series: "Nombre opcional de la serie"
+---
+
+## Contexto y objetivo
+
+Explica qué problema resuelve, para quién y cuáles son las restricciones.
+
+## Arquitectura o flujo
+
+1. Primera etapa.
+2. Segunda etapa.
+3. Resultado verificable.
+
+## Implementación
+
+```python
+def ejemplo() -> str:
+    return "Código completo y ejecutable"
+```
+
+## Validación
+
+Incluye pruebas, resultado esperado, fallos frecuentes y criterios de producción.

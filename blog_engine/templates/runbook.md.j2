@@ -1,0 +1,15 @@
+> **Runbook operacional:** valida alcance, ambiente, respaldo y rollback antes de ejecutar cambios.
+
+{% for section in data.sections %}
+## {{ section.heading }}
+
+{{ section.content }}
+
+{% endfor %}
+
+## Checklist de cierre
+
+- Confirmar estado final del servicio.
+- Conservar logs y evidencia de la ejecución.
+- Registrar desviaciones y acciones pendientes.
+- Verificar que el rollback continúa disponible.

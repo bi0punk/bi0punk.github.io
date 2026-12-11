@@ -1,0 +1,66 @@
+{% extends "base.html" %}
+{% block title %}Bitácora técnica · {{ profile.name }}{% endblock %}
+{% block description %}Tutoriales de Python, DevOps, Linux, datos, RAG e inteligencia artificial aplicada, escritos desde experiencia práctica.{% endblock %}
+{% block body %}
+{% set static_export = config.get("STATIC_EXPORT", false) %}
+<canvas id="network-canvas" aria-hidden="true"></canvas>
+<header class="topbar">
+  <a class="brand" href="{{ url_for('main.index') }}"><span class="brand-mark">&gt;_</span><span>{{ profile.handle }}</span></a>
+  <nav aria-label="Navegación principal"><a href="{{ url_for('main.index') }}#projects">proyectos</a><a class="nav-active" href="{{ url_for('main.blog_index') }}">bitácora</a><a href="{{ url_for('main.index') }}#contact">contacto</a></nav>
+  <div class="system-controls"><button id="theme-toggle" class="icon-button" type="button">GREEN</button><button id="fx-toggle" class="icon-button" type="button" aria-pressed="true">FX ON</button></div>
+</header>
+
+<main id="main-content" class="blog-page section-shell">
+  <header class="blog-hero">
+    <div>
+      <p class="command-label">$ cd ~/knowledge</p>
+      <h1>Bitácora técnica</h1>
+    </div>
+    <div class="blog-manifesto">
+      <span>FIELD NOTES / {{ posts | length }} ENTRADAS</span>
+      <p>Tutoriales, runbooks y flujos explicados desde el problema hasta una implementación reproducible.</p>
+      <a href="{{ url_for('main.blog_feed') }}">RSS FEED ↗</a>
+    </div>
+  </header>
+
+  <form class="blog-toolbar" method="get" action="{{ url_for('main.blog_index') }}"{% if static_export %} data-static-blog{% endif %}>
+    <label class="blog-search">
+      <span aria-hidden="true">/</span>
+      <span class="sr-only">Buscar artículos</span>
+      <input type="search" name="q" value="{{ query }}" placeholder="Buscar por tema, tecnología o problema...">
+    </label>
+    <label class="blog-select">
+      <span class="sr-only">Filtrar por categoría</span>
+      <select name="category"{% if not static_export %} onchange="this.form.submit()"{% endif %}>
+        <option value="">Todas las categorías</option>
+        {% for category in categories %}<option value="{{ category }}" {% if category == selected_category %}selected{% endif %}>{{ category }}</option>{% endfor %}
+      </select>
+    </label>
+    <button class="button primary" type="submit">BUSCAR</button>
+    {% if query or selected_category or static_export %}<a class="reset-link"{% if static_export %} hidden{% endif %} href="{{ url_for('main.blog_index') }}">limpiar filtros</a>{% endif %}
+  </form>
+
+  {% if static_export %}<p id="blog-status" class="sr-only" role="status"></p>{% endif %}
+  {% if posts %}
+  <section class="post-list" aria-label="Artículos">
+    {% for post in posts %}
+    <article class="post-row"{% if static_export %} data-category="{{ post.category }}" data-search="{{ ([post.title, post.summary, post.category] + post.tags) | join(' ') }}"{% endif %}>
+      <div class="post-content">
+        <div class="post-meta"><span>{{ post.category }}</span><time datetime="{{ post.published }}">{{ post.published.strftime('%d.%m.%Y') }}</time><span>{{ post.reading_time }} MIN</span><span>{{ post.level }}</span></div>
+        <h2><a href="{{ url_for('main.blog_detail', slug=post.slug) }}">{{ post.title }}</a></h2>
+        <p>{{ post.summary }}</p>
+        <ul class="tag-list">{% for tag in post.tags %}<li>#{{ tag }}</li>{% endfor %}</ul>
+      </div>
+      <a class="text-link" href="{{ url_for('main.blog_detail', slug=post.slug) }}" aria-label="Leer {{ post.title }}">Leer →</a>
+    </article>
+    {% endfor %}
+  </section>
+  {% endif %}
+  {% if static_export or not posts %}
+  <section class="empty-state"{% if static_export and posts %} hidden{% endif %}><span>NO_MATCH</span><h2>No encontré entradas con esos filtros.</h2><a class="button ghost" href="{{ url_for('main.blog_index') }}">volver a la bitácora</a></section>
+  {% endif %}
+
+  {% if static_export %}<script src="{{ url_for('static', filename='js/blog-search.js') }}" defer></script>{% endif %}
+</main>
+<footer><span>{{ profile.handle }}@linux:~/knowledge$</span><span>{{ posts | length }} artículos indexados · RSS activo</span></footer>
+{% endblock %}

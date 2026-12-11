@@ -1,0 +1,15 @@
+[Unit]
+Description=Procesar y publicar contenido programado del portafolio
+After=network-online.target
+
+[Service]
+Type=oneshot
+User=portfolio
+Group=portfolio
+WorkingDirectory=/opt/portfolio
+EnvironmentFile=/opt/portfolio/.env
+ExecStart=/opt/portfolio/scripts/blog_worker.sh
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ReadWritePaths=/opt/portfolio/content /opt/portfolio/app/static/generated

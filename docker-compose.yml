@@ -1,0 +1,32 @@
+services:
+  portfolio:
+    build: .
+    restart: unless-stopped
+    mem_limit: 512m
+    environment:
+      SECRET_KEY: ${SECRET_KEY:-change-this-in-production}
+      BLOG_ADMIN_PASSWORD_HASH: ${BLOG_ADMIN_PASSWORD_HASH:-}
+      LM_STUDIO_URL: ${LM_STUDIO_URL:-http://host.docker.internal:1234/v1}
+      LM_STUDIO_MODEL: ${LM_STUDIO_MODEL:-local-model}
+      LM_STUDIO_TIMEOUT: ${LM_STUDIO_TIMEOUT:-120}
+      SESSION_COOKIE_SECURE: ${SESSION_COOKIE_SECURE:-false}
+      RATELIMIT_STORAGE_URI: ${RATELIMIT_STORAGE_URI:-memory://}
+      QUARTO_BIN: ${QUARTO_BIN:-quarto}
+      QUARTO_RUNNER_MODE: ${QUARTO_RUNNER_MODE:-local}
+      QUARTO_DOCKER_IMAGE: ${QUARTO_DOCKER_IMAGE:-portfolio-quarto-renderer:1.0}
+      QUARTO_TIMEOUT: ${QUARTO_TIMEOUT:-180}
+      QUARTO_MEMORY_MB: ${QUARTO_MEMORY_MB:-1024}
+      GITLAB_API_URL: ${GITLAB_API_URL:-}
+      GITLAB_PROJECT_ID: ${GITLAB_PROJECT_ID:-}
+      GITLAB_BRANCH: ${GITLAB_BRANCH:-main}
+      GITLAB_PUSH_TOKEN: ${GITLAB_PUSH_TOKEN:-}
+    ports:
+      - "${HOST_PORT:-8000}:8000"
+    read_only: true
+    tmpfs:
+      - /tmp
+    volumes:
+      - ./content:/app/content
+      - ./app/static/generated:/app/app/static/generated
+    security_opt:
+      - no-new-privileges:true

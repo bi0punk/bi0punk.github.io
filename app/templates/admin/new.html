@@ -1,0 +1,27 @@
+{% extends "admin/layout.html" %}
+{% block admin_title %}Generar publicación{% endblock %}
+{% block admin_content %}
+<header class="admin-heading compact"><div><p class="command-label">$ blogctl create --interactive</p><h1>Generar publicación</h1><p>Elige Markdown para contenido directo o Quarto para notebooks, diagramas y código reproducible.</p></div></header>
+<form method="post" enctype="multipart/form-data" class="generator-layout">
+  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+  <section class="generator-main">
+    <label>Archivo fuente<input class="source-file" type="file" name="source_file" accept=".md,.qmd,.ipynb,.txt,.log,.py,.sh,.yaml,.yml,.json"></label>
+    <label>Fuente técnica<textarea name="source" rows="22" placeholder="Pega aquí notas, Markdown, comandos, código o el resumen de un proyecto...">{{ values.source | default('') }}</textarea></label>
+    <div class="source-hint"><span>SECURITY.GATE</span> Detecta llaves privadas, tokens, contraseñas, correos e IP internas antes de generar.</div>
+  </section>
+  <aside class="generator-options admin-form">
+    <label>Motor editorial<select name="renderer"><option value="markdown">Markdown rápido</option><option value="quarto">Quarto reproducible</option></select></label>
+    <label>Kernel Quarto<input name="kernel" value="{{ values.kernel | default('python3') }}" placeholder="python3"></label>
+    <label>Tipo<select name="type"><option value="tutorial">Tutorial</option><option value="runbook">Runbook</option><option value="case_study">Caso de estudio</option><option value="postmortem">Postmortem sanitizado</option><option value="note">Nota técnica</option></select></label>
+    <label>Título opcional<input name="title" value="{{ values.title | default('') }}" placeholder="El modelo puede proponerlo"></label>
+    <label>Categoría<input name="category" value="{{ values.category | default('') }}" placeholder="DevOps / SRE"></label>
+    <label>Etiquetas<input name="tags" value="{{ values.tags | default('') }}" placeholder="Python, Linux, GitLab"></label>
+    <label>Nivel<select name="level"><option>INICIAL</option><option selected>INTERMEDIO</option><option>AVANZADO</option></select></label>
+    <label>Serie<input name="series" value="{{ values.series | default('') }}" placeholder="Automatización productiva"></label>
+    <label>Fecha prevista<input type="date" name="publish_date" value="{{ values.publish_date | default('') }}"></label>
+    <label class="check-row"><input type="checkbox" name="use_llm" checked><span>Usar LM Studio</span></label>
+    <button class="button primary full" type="submit">GENERATE_DRAFT</button>
+    <p class="form-note">Si LM Studio no está disponible se genera un borrador determinístico y queda indicado para revisión.</p>
+  </aside>
+</form>
+{% endblock %}

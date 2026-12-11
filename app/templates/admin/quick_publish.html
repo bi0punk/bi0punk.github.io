@@ -1,0 +1,26 @@
+{% extends "admin/layout.html" %}
+{% block admin_title %}Cargar post{% endblock %}
+{% block admin_content %}
+<header class="admin-heading compact"><div><p class="command-label">$ blogctl quick-publish</p><h1>Cargar post</h1><p>Pega un Markdown o QMD con frontmatter y pulsa <strong>CARGAR</strong>. Equivale al botón primario del job <code>publish_blog</code>: renderiza Quarto, publica y commitea a GitLab.</p></div></header>
+<form method="post" enctype="multipart/form-data" class="generator-layout">
+  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+  <section class="generator-main">
+    <label>Archivo fuente<input class="source-file" type="file" name="source_file" accept=".md,.qmd,.txt"></label>
+    <label>Contenido (Markdown con frontmatter o QMD)<textarea name="source" rows="24" placeholder="# Título\n\nsummary, category y tags van en el frontmatter...">{{ values.source | default('') }}</textarea></label>
+    <div class="source-hint"><span>QUARTO.GATE</span> El escáner bloquea operaciones críticas antes de renderizar. Carga segura sin ejecutar código; marca <em>ejecutar</em> solo si confías en los bloques de código.</div>
+  </section>
+  <aside class="generator-options admin-form">
+    <label>Título<input name="title" value="{{ values.title | default('') }}" placeholder="Obligatorio si no viene en frontmatter"></label>
+    <label>Resumen<input name="summary" value="{{ values.summary | default('') }}" placeholder="summary del frontmatter"></label>
+    <label>Categoría<input name="category" value="{{ values.category | default('') }}" placeholder="DevOps / SRE"></label>
+    <label>Etiquetas<input name="tags" value="{{ values.tags | default('') }}" placeholder="Python, Linux, GitLab"></label>
+    <label>Nivel<select name="level"><option>INICIAL</option><option selected>INTERMEDIO</option><option>AVANZADO</option></select></label>
+    <label>Tipo<select name="type"><option value="tutorial">Tutorial</option><option value="runbook">Runbook</option><option value="case_study">Caso de estudio</option><option value="postmortem">Postmortem sanitizado</option><option value="note">Nota técnica</option></select></label>
+    <label>Serie<input name="series" value="{{ values.series | default('') }}" placeholder="Opcional"></label>
+    <label>Fecha<input type="date" name="publish_date" value="{{ values.publish_date | default('') }}"></label>
+    <label>Modo de render<select name="render_mode"><option value="safe" selected>Safe (sin ejecutar código)</option><option value="execute">Ejecutar bloques de código</option></select></label>
+    <button class="button primary full" type="submit">CARGAR</button>
+    <p class="form-note">El botón publica en <code>content/blog/</code> y commitea los cambios en GitLab con el token <code>write_repository</code>.</p>
+  </aside>
+</form>
+{% endblock %}

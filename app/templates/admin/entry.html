@@ -1,0 +1,29 @@
+{% extends "admin/layout.html" %}
+{% block admin_title %}{{ entry.metadata.title }}{% endblock %}
+{% block admin_content %}
+<header class="admin-heading entry-heading"><div><p class="command-label">$ editorial inspect {{ entry.slug }}</p><div class="post-meta"><span class="state state-{{ entry.state }}">{{ entry.state }}</span><span>{{ entry.metadata.type }}</span><span>{{ entry.metadata.generated_with }}</span></div><h1>{{ entry.metadata.title }}</h1><p>{{ entry.metadata.summary }}</p></div><div class="score-ring {% if report.score >= 90 %}good{% elif report.score >= 75 %}medium{% else %}low{% endif %}"><strong>{{ report.score }}</strong><span>QUALITY</span></div></header>
+
+<section class="validation-grid">
+  <div><span>ERRORS</span><strong>{{ report.errors | length }}</strong>{% for message in report.errors %}<p>{{ message }}</p>{% endfor %}</div>
+  <div><span>WARNINGS</span><strong>{{ report.warnings | length }}</strong>{% for message in report.warnings %}<p>{{ message }}</p>{% endfor %}</div>
+  <div><span>SECURITY</span><strong>{{ entry.metadata.confidentiality | default('unknown') }}</strong><p>La publicación se bloquea si la fuente contenía secretos críticos.</p></div>
+</section>
+
+<div class="editor-tabs">
+  <section class="raw-editor">
+    <div class="panel-title"><span>SOURCE.MD</span><span>{{ raw | length }} BYTES</span></div>
+    <form method="post" action="{{ url_for('admin.edit_entry', state=entry.state, slug=entry.slug) }}"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><textarea name="raw" rows="34" spellcheck="false">{{ raw }}</textarea><button class="button primary" type="submit">SAVE + VALIDATE</button></form>
+  </section>
+  <section class="editor-preview">
+    <div class="panel-title"><span>LIVE.PREVIEW</span><span>{{ post.reading_time }} MIN</span></div>
+    <article class="article-body compact-reader"><h1>{{ post.title }}</h1><p class="article-summary">{{ post.summary }}</p>{{ post.body }}</article>
+  </section>
+</div>
+
+<section class="editor-actions">
+  <form method="post" action="{{ url_for('admin.entry_action', state=entry.state, slug=entry.slug) }}"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><input type="hidden" name="action" value="social"><button class="button ghost" type="submit">REGENERAR PORTADAS</button></form>
+  {% if entry.state == 'drafts' %}<form method="post" action="{{ url_for('admin.entry_action', state=entry.state, slug=entry.slug) }}"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><input type="hidden" name="action" value="review"><button class="button ghost" type="submit">ENVIAR A REVISIÓN</button></form>{% endif %}
+  {% if entry.state in ['drafts', 'review'] %}<form method="post" action="{{ url_for('admin.entry_action', state=entry.state, slug=entry.slug) }}" class="schedule-form"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><input type="hidden" name="action" value="schedule"><input type="date" name="publish_date" value="{{ entry.metadata.published }}" required><button class="button ghost" type="submit">PROGRAMAR</button></form>{% endif %}
+  {% if entry.state in ['review', 'scheduled'] %}<form method="post" action="{{ url_for('admin.entry_action', state=entry.state, slug=entry.slug) }}"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><input type="hidden" name="action" value="publish"><button class="button primary" type="submit">PUBLICAR AHORA</button></form>{% endif %}
+</section>
+{% endblock %}

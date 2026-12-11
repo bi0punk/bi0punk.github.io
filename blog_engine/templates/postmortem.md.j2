@@ -1,0 +1,12 @@
+> **Contenido sanitizado:** este postmortem debe excluir identificadores, credenciales y datos de clientes.
+
+{% for section in data.sections %}
+## {{ section.heading }}
+
+{{ section.content }}
+
+{% endfor %}
+
+## Acciones preventivas
+
+Define responsable, prioridad, evidencia esperada y criterio de cierre para cada acción.

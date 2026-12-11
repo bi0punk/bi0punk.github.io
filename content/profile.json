@@ -1,0 +1,16 @@
+{
+  "name": "Enrique Suárez",
+  "handle": "enrique.dev",
+  "role": "Python Developer · DevOps/SRE · Applied AI",
+  "headline": "Convierto problemas operativos complejos en software mantenible: aplicaciones Python, automatización, plataformas de datos e infraestructura productiva.",
+  "email": "",
+  "meta_description": "Portafolio de Enrique Suárez: desarrollo Python, Flask, Django, DevOps, SRE, automatización, datos, RAG e inteligencia artificial aplicada.",
+  "skills": [
+    {"icon": "PY", "name": "Python & Backend", "items": ["Python", "Flask", "Django", "FastAPI", "REST APIs", "SQLAlchemy"]},
+    {"icon": "OP", "name": "DevOps & SRE", "items": ["Linux", "Docker", "GitLab CI/CD", "Ansible", "Nginx", "IIS", "Kubernetes"]},
+    {"icon": "DB", "name": "Datos", "items": ["PostgreSQL", "SQL Server", "SQLite", "Pandas", "ETL", "Dashboards"]},
+    {"icon": "AI", "name": "IA aplicada", "items": ["RAG", "LLM locales", "OCR", "OpenCV", "YOLO", "Evaluación"]},
+    {"icon": "SH", "name": "Automatización", "items": ["Bash", "PowerShell", "Playwright", "Jobs", "Integraciones", "Observabilidad"]},
+    {"icon": "SC", "name": "Seguridad", "items": ["Hardening", "SSL/TLS", "CVE", "Qualys", "Gestión de secretos", "Auditoría"]}
+  ]
+}

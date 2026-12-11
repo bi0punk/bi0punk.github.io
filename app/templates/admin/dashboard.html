@@ -1,0 +1,24 @@
+{% extends "admin/layout.html" %}
+{% block admin_title %}Cola editorial{% endblock %}
+{% block admin_content %}
+<header class="admin-heading"><div><p class="command-label">$ editorial queue --all</p><h1>Cola editorial</h1><p>Borradores, revisiones, publicaciones programadas y contenido público.</p></div><a class="button primary" href="{{ url_for('admin.create') }}">+ GENERAR POST</a></header>
+<section class="admin-stats">
+  <div><span>DRAFTS</span><strong>{{ counts.drafts }}</strong></div><div><span>REVIEW</span><strong>{{ counts.review }}</strong></div><div><span>SCHEDULED</span><strong>{{ counts.scheduled }}</strong></div><div><span>PUBLISHED</span><strong>{{ counts.blog }}</strong></div>
+</section>
+<section class="admin-table-wrap">
+  <table class="admin-table"><thead><tr><th>Estado</th><th>Entrada</th><th>Tipo</th><th>Calidad</th><th>Fecha</th><th></th></tr></thead><tbody>
+  {% for entry in entries %}<tr><td><span class="state state-{{ entry.state }}">{{ entry.state }}</span></td><td><strong>{{ entry.metadata.title }}</strong><small>{{ entry.slug }}</small></td><td>{{ entry.metadata.type | default('tutorial') }}</td><td><span class="quality {% if entry.metadata.quality_score | default(0) >= 90 %}good{% elif entry.metadata.quality_score | default(0) >= 75 %}medium{% else %}low{% endif %}">{{ entry.metadata.quality_score | default('-') }}/100</span></td><td>{{ entry.metadata.published }}</td><td><a href="{{ url_for('admin.entry', state=entry.state, slug=entry.slug) }}">INSPECT →</a></td></tr>
+  {% else %}<tr><td colspan="6">No hay entradas en la cola editorial.</td></tr>{% endfor %}
+  </tbody></table>
+</section>
+<header class="admin-heading compact quarto-heading"><div><p class="command-label">$ quarto queue --all</p><h2>Laboratorio Quarto</h2><p>Fuentes ejecutables con aprobación explícita. Renderer: <span class="quality {% if quarto_available %}good{% else %}low{% endif %}">{{ 'READY' if quarto_available else 'UNAVAILABLE' }}</span></p></div></header>
+<section class="admin-stats">
+  <div><span>QMD DRAFTS</span><strong>{{ quarto_counts.drafts }}</strong></div><div><span>QMD REVIEW</span><strong>{{ quarto_counts.review }}</strong></div><div><span>QMD SCHEDULED</span><strong>{{ quarto_counts.scheduled }}</strong></div><div><span>QMD PUBLISHED</span><strong>{{ quarto_counts.published }}</strong></div>
+</section>
+<section class="admin-table-wrap">
+  <table class="admin-table"><thead><tr><th>Estado</th><th>Fuente QMD</th><th>Ejecución</th><th>Render</th><th>Calidad</th><th></th></tr></thead><tbody>
+  {% for entry in quarto_entries %}<tr><td><span class="state state-{{ entry.state }}">{{ entry.state }}</span></td><td><strong>{{ entry.metadata.title }}</strong><small>{{ entry.slug }}.qmd</small></td><td>{{ 'APPROVED' if entry.metadata.execution_approved else 'LOCKED' }}</td><td>{{ entry.metadata.render_status | default('pending') }}</td><td><span class="quality {% if entry.metadata.quality_score | default(0) >= 90 %}good{% elif entry.metadata.quality_score | default(0) >= 75 %}medium{% else %}low{% endif %}">{{ entry.metadata.quality_score | default('-') }}/100</span></td><td><a href="{{ url_for('quarto_admin.entry', state=entry.state, slug=entry.slug) }}">INSPECT →</a></td></tr>
+  {% else %}<tr><td colspan="6">No hay fuentes Quarto. Genera una publicación y elige ese motor.</td></tr>{% endfor %}
+  </tbody></table>
+</section>
+{% endblock %}

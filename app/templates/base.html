@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="es" data-theme="green">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="{% block description %}{{ profile.meta_description if profile else 'Portafolio técnico de desarrollo Python, DevOps, SRE e inteligencia artificial aplicada.' }}{% endblock %}">
+  <link rel="alternate" type="application/rss+xml" title="Bitácora técnica" href="{{ url_for('main.blog_feed') }}">
+  <meta name="theme-color" content="#050a0d">
+  <title>{% block title %}{{ profile.name if profile else 'Portafolio' }} · Python / DevOps / AI{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+  {% block head %}{% endblock %}
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Saltar al contenido</a>
+  {% block body %}{% endblock %}
+  <script type="module" src="{{ url_for('static', filename='js/three-scene.js') }}"></script>
+  <script src="{{ url_for('static', filename='js/terminal.js') }}" defer></script>
+  <script src="{{ url_for('static', filename='js/main.js') }}" defer></script>
+</body>
+</html>

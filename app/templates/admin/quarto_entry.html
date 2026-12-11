@@ -1,0 +1,27 @@
+{% extends "admin/layout.html" %}
+{% block admin_title %}Quarto · {{ entry.metadata.title }}{% endblock %}
+{% block admin_content %}
+<header class="admin-heading entry-heading"><div><p class="command-label">$ quarto inspect {{ entry.slug }}.qmd</p><div class="post-meta"><span class="state state-{{ entry.state }}">{{ entry.state }}</span><span>{{ entry.metadata.jupyter | default('python3') }}</span><span>render={{ entry.metadata.render_status | default('pending') }}</span></div><h1>{{ entry.metadata.title }}</h1><p>{{ entry.metadata.summary }}</p></div><div class="score-ring {% if report.score >= 90 %}good{% elif report.score >= 75 %}medium{% else %}low{% endif %}"><strong>{{ report.score }}</strong><span>QUALITY</span></div></header>
+
+<section class="validation-grid quarto-validation">
+  <div><span>CODE BLOCKS</span><strong>{{ scan.executable_blocks }}</strong><p>{{ 'Requieren aprobación para ejecutarse.' if scan.requires_approval else 'No hay bloques ejecutables.' }}</p></div>
+  <div><span>STATIC SCAN</span><strong>{{ 'BLOCKED' if scan.blocked else 'PASS' }}</strong>{% for finding in scan.findings %}<p>{{ finding.severity }} · {{ finding.kind }}</p>{% endfor %}</div>
+  <div><span>EXECUTION GATE</span><strong>{{ 'APPROVED' if entry.metadata.execution_approved else 'LOCKED' }}</strong><p>Guardar cambios revoca automáticamente la aprobación.</p></div>
+</section>
+
+<div class="editor-tabs">
+  <section class="raw-editor"><div class="panel-title"><span>SOURCE.QMD</span><span>{{ raw | length }} BYTES</span></div><form method="post" action="{{ url_for('quarto_admin.edit_entry', state=entry.state, slug=entry.slug) }}"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><textarea name="raw" rows="34" spellcheck="false">{{ raw }}</textarea><button class="button primary" type="submit">SAVE + RESCAN</button></form></section>
+  <section class="editor-preview"><div class="panel-title"><span>RENDERED.GFM</span><span>{{ entry.metadata.render_status | default('pending') }}</span></div>{% if rendered %}<article class="article-body compact-reader">{{ rendered.body }}</article>{% else %}<div class="empty-preview">Ejecuta RENDER_SAFE para generar la vista previa sin correr código.</div>{% endif %}</section>
+</div>
+
+<section class="quarto-log"><div class="panel-title"><span>QUARTO.LOG</span><span>LAST 12 KB</span></div><pre>{{ log or 'Sin renders todavía.' }}</pre></section>
+
+<section class="editor-actions">
+  {% if entry.state == 'drafts' %}<form method="post" action="{{ url_for('quarto_admin.entry_action', state=entry.state, slug=entry.slug) }}"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><input type="hidden" name="action" value="review"><button class="button ghost" type="submit">ENVIAR A REVISIÓN</button></form>{% endif %}
+  <form method="post" action="{{ url_for('quarto_admin.entry_action', state=entry.state, slug=entry.slug) }}"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><input type="hidden" name="action" value="render_safe"><button class="button ghost" type="submit">RENDER_SAFE</button></form>
+  {% if scan.requires_approval %}<form method="post" action="{{ url_for('quarto_admin.entry_action', state=entry.state, slug=entry.slug) }}"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><input type="hidden" name="action" value="{{ 'revoke_execution' if entry.metadata.execution_approved else 'approve_execution' }}"><button class="button ghost" type="submit">{{ 'REVOKE_EXECUTION' if entry.metadata.execution_approved else 'APPROVE_EXECUTION' }}</button></form>{% endif %}
+  {% if entry.metadata.execution_approved %}<form method="post" action="{{ url_for('quarto_admin.entry_action', state=entry.state, slug=entry.slug) }}"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><input type="hidden" name="action" value="render_execute"><button class="button ghost" type="submit">RENDER + EXECUTE</button></form>{% endif %}
+  {% if entry.state in ['drafts', 'review'] %}<form method="post" class="schedule-form" action="{{ url_for('quarto_admin.entry_action', state=entry.state, slug=entry.slug) }}"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><input type="hidden" name="action" value="schedule"><input type="date" name="publish_date" value="{{ entry.metadata.published }}" required><button class="button ghost" type="submit">PROGRAMAR</button></form>{% endif %}
+  {% if entry.state in ['review', 'scheduled'] and entry.metadata.render_status == 'success' %}<form method="post" action="{{ url_for('quarto_admin.entry_action', state=entry.state, slug=entry.slug) }}"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><input type="hidden" name="action" value="publish"><button class="button primary" type="submit">PUBLICAR RENDER</button></form>{% endif %}
+</section>
+{% endblock %}

@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block title %}{{ project.name }} · {{ profile.name }}{% endblock %}
+{% block body %}
+<canvas id="network-canvas" aria-hidden="true"></canvas>
+<header class="topbar">
+  <a class="brand" href="{{ url_for('main.index') }}"><span class="brand-mark">&gt;_</span><span>{{ profile.handle }}</span></a>
+  <nav><a href="{{ url_for('main.index') }}#projects">← proyectos</a><a href="{{ url_for('main.blog_index') }}">bitácora</a></nav>
+  <div class="system-controls"><button id="theme-toggle" class="icon-button" type="button">GREEN</button><button id="fx-toggle" class="icon-button" type="button" aria-pressed="true">FX ON</button></div>
+</header>
+<main id="main-content" class="case-page section-shell">
+  <header class="case-hero">
+    <p class="command-label">$ project inspect {{ project.slug }}</p>
+    <div class="case-meta"><span>{{ project.category }}</span><span>{{ project.status }}</span></div>
+    <h1>{{ project.name }}</h1>
+    <p>{{ project.summary }}</p>
+    <ul class="tech-list">{% for tech in project.stack %}<li>{{ tech }}</li>{% endfor %}</ul>
+  </header>
+  <div class="case-layout">
+    <div class="case-main">
+      <section><h2>El desafío</h2><p>{{ project.problem }}</p></section>
+      <section><h2>Solución implementada</h2><p>{{ project.solution }}</p></section>
+      <section><h2>Cómo funciona</h2><ol class="architecture-flow">{% for step in project.architecture %}<li><span>{{ loop.index }}</span>{{ step }}</li>{% endfor %}</ol></section>
+      <section><h2>Resultados y aprendizajes</h2><ul class="result-list">{% for result in project.results %}<li>{{ result }}</li>{% endfor %}</ul></section>
+    </div>
+    <aside class="case-aside">
+      <div class="data-panel"><p>SYSTEM.INFO</p><dl><dt>Estado</dt><dd>{{ project.status }}</dd><dt>Área</dt><dd>{{ project.category }}</dd><dt>Métrica</dt><dd>{{ project.metric }}</dd><dt>Stack</dt><dd>{{ project.stack | join(', ') }}</dd></dl></div>
+      <a class="button ghost full" href="{{ url_for('main.index') }}#contact">Consultar por este proyecto</a>
+    </aside>
+  </div>
+</main>
+<footer><span>{{ profile.handle }}@linux:~/projects/{{ project.slug }}$</span><span>Flask + Three.js</span></footer>
+{% endblock %}
