@@ -43,7 +43,7 @@
       {"label": "Versión", "value": "1.0.0", "source": "pyproject.toml"},
       {"label": "Tests", "value": "54", "source": "pytest"},
       {"label": "Cobertura", "value": "77%", "source": "pytest-cov"},
-      {"label": "LOC del paquete", "value": "1.188", "source": "wc -l"}
+      {"label": "LOC del paquete", "value": "1.190", "source": "wc -l"}
     ],
     "related_posts": ["dockscope-tui-docker"]
   }

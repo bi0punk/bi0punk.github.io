@@ -72,7 +72,7 @@ DockScope v1.0.0 se validó con:
 |---|---|
 | Tests | 54 |
 | Cobertura | 77% |
-| LOC del paquete | 1.188 |
+| LOC del paquete | 1.190 |
 | LOC de tests | 770 |
 | Lint | ruff |
 | CI | GitHub Actions: ruff + pytest + build |
