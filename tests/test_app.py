@@ -12,8 +12,10 @@ def test_homepage_renders():
     response = client.get("/")
     assert response.status_code == 200
     assert b"Chile Sismos Analytics" in response.data
+    assert b"Rain Intelligence" in response.data
     assert b'id="home"' in response.data
     assert b"Ver casos de estudio" in response.data
+    assert b'data-filter="IA"' in response.data
     html = response.get_data(as_text=True)
     assert "network-canvas" not in html
     assert "terminal-form" not in html
@@ -34,6 +36,22 @@ def test_project_detail():
     assert "chile-sismos-analytics" in html
 
 
+def test_project_documentation_is_embedded():
+    client = create_app({"TESTING": True}).test_client()
+    cases = {
+        "rain-intelligence": "Horizontes y modelos",
+        "chile-sismos": "Principio operativo",
+        "dockscope": "Modelo de seguridad",
+    }
+    for slug, marker in cases.items():
+        response = client.get(f"/projects/{slug}")
+        assert response.status_code == 200
+        html = response.get_data(as_text=True)
+        assert 'id="documentacion"' in html
+        assert marker in html
+        assert "README del proyecto" in html
+
+
 def test_health_and_missing_page():
     client = create_app({"TESTING": True}).test_client()
     assert client.get("/health").json["status"] == "ok"
@@ -51,8 +69,12 @@ def test_blog_index_detail_api_and_feed():
     assert b"Reciprocal Rank Fusion" in detail.data
     assert "En esta nota" in detail.get_data(as_text=True)
 
+    rain = client.get("/blog/rain-intelligence-nowcast")
+    assert rain.status_code == 200
+    assert b"ROC AUC" in rain.data
+
     posts = client.get("/api/blog").json
-    assert len(posts) == 5
+    assert len(posts) == 6
     assert posts[0]["reading_time"] >= 1
 
     feed = client.get("/blog/feed.xml")

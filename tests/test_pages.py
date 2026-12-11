@@ -18,9 +18,13 @@ def test_public_export_links_and_artifacts(base_url, tmp_path):
     posts = get_blog_posts(PROJECT_ROOT / "content")
     for project in projects:
         slug = project["slug"]
-        assert (output / "projects" / slug / "index.html").is_file()
+        project_page = output / "projects" / slug / "index.html"
+        assert project_page.is_file()
         assert f'href="{prefix}/projects/{slug}/"' in index
+        if project.get("readme"):
+            assert 'id="documentacion"' in project_page.read_text(encoding="utf-8")
 
+    assert "Rain Intelligence" in index
     assert "Notas técnicas" in index
     assert "network-canvas" not in index
     assert "terminal-form" not in index

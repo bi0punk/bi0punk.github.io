@@ -96,7 +96,7 @@
   --shadow: 0 1px 2px rgba(15, 23, 42, .04), 0 10px 30px rgba(15, 23, 42, .05);
   --container: 1120px;
   --gutter: clamp(1rem, 3vw, 2rem);
-  --section: clamp(3.5rem, 7vw, 6rem);
+  --section: clamp(2.5rem, 4.5vw, 3.5rem);
   --sans: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 }
@@ -219,7 +219,8 @@ img { max-width: 100%; height: auto; }
 .hero {
   display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(300px, .85fr);
   gap: clamp(2rem, 6vw, 5rem); align-items: start;
-  padding-block: clamp(3.5rem, 8vw, 6.5rem);
+  padding-block: clamp(2.5rem, 5vw, 4rem) 0;
+  margin-bottom: var(--section);
 }
 .eyebrow {
   display: inline-flex; align-items: center; gap: .5rem;
@@ -260,10 +261,10 @@ img { max-width: 100%; height: auto; }
 .profile-links a:hover { text-decoration: underline; text-underline-offset: 3px; }
 
 /* Sections */
-.content-section { padding-block: var(--section); }
+.content-section { padding-block: 0; margin-block: var(--section); }
 .section-heading {
   display: flex; justify-content: space-between; gap: 2rem; align-items: end;
-  margin-bottom: 2rem;
+  margin-bottom: 1.5rem;
 }
 .section-heading h2 { margin: 0; font-size: clamp(1.65rem, 3vw, 2.35rem); letter-spacing: -.02em; }
 .section-heading p { max-width: 460px; margin: 0; color: var(--muted); }
@@ -275,7 +276,7 @@ img { max-width: 100%; height: auto; }
 
 /* Projects */
 .project-filters { display: flex; flex-wrap: wrap; gap: .45rem; margin-bottom: 1.4rem; }
-.project-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+.project-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1rem; }
 .project-card {
   display: flex; flex-direction: column; padding: 1.4rem;
   border: 1px solid var(--line); border-radius: var(--radius);
@@ -295,7 +296,7 @@ img { max-width: 100%; height: auto; }
   color: var(--muted); font: 500 .7rem var(--mono);
 }
 .card-footer {
-  display: flex; justify-content: space-between; gap: 1rem; align-items: center;
+  display: flex; flex-direction: column; align-items: flex-start; gap: .35rem;
   margin-top: auto; padding-top: .85rem; border-top: 1px solid var(--line);
   color: var(--muted); font: 500 .76rem var(--mono);
 }
@@ -335,7 +336,7 @@ img { max-width: 100%; height: auto; }
 .note-card h3 { margin: 0 0 .5rem; font-size: 1.05rem; line-height: 1.35; }
 .note-card p { color: var(--muted); font-size: .88rem; }
 .note-card .text-link { margin-top: auto; }
-.notes-more { margin-top: 1.25rem; }
+.notes-more { margin-top: 1rem; }
 
 /* Contact */
 .contact-section {
@@ -455,14 +456,14 @@ footer a { color: var(--accent); }
 
 /* Case study */
 .case-page { padding-block: var(--section); }
-.case-hero { max-width: 900px; margin-bottom: 3rem; }
+.case-hero { max-width: 900px; margin-bottom: 2.5rem; }
 .case-hero h1 { margin: .4rem 0 .8rem; font-size: clamp(2.2rem, 4.8vw, 3.6rem); line-height: 1.06; letter-spacing: -.03em; }
 .case-hero > p:not(.command-label) { max-width: 780px; color: var(--muted); font-size: 1.06rem; }
 .case-meta { display: flex; flex-wrap: wrap; gap: .45rem; margin: .9rem 0; }
 .case-meta span { padding: .22rem .5rem; border: 1px solid var(--line); border-radius: 999px; color: var(--muted); font: 500 .72rem var(--mono); }
 .case-hero .tech-list { margin-top: 1rem; }
 .case-layout { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: clamp(2rem, 5vw, 4rem); align-items: start; }
-.case-main section { padding-bottom: 2.4rem; }
+.case-main section { padding-bottom: 2rem; }
 .case-main h2 { margin-bottom: .65rem; font-size: 1.45rem; }
 .case-main p, .case-main li { color: var(--muted); }
 .architecture-flow { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .7rem; margin: 0; padding: 0; list-style: none; }
@@ -477,6 +478,24 @@ footer a { color: var(--accent); }
 .data-panel dl { display: grid; gap: .55rem; margin: 0; }
 .data-panel dt { color: var(--muted); font-size: .72rem; text-transform: uppercase; }
 .data-panel dd { margin: 0; overflow-wrap: anywhere; font-size: .88rem; }
+
+/* Project documentation */
+.project-documentation {
+  margin-top: var(--section);
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--line);
+}
+.docs-link { margin-top: .75rem; }
+.docs-layout {
+  display: grid;
+  grid-template-columns: 220px minmax(0, 760px);
+  gap: clamp(2rem, 4vw, 3rem);
+  justify-content: center;
+  align-items: start;
+}
+.docs-toc { position: sticky; top: 88px; }
+.docs-source { display: inline-block; margin-top: .75rem; font-size: .82rem; }
+.project-documentation .article-body { font-size: .98rem; }
 
 /* Error */
 .error-page { display: grid; place-content: center; min-height: 60vh; padding: 2rem; text-align: center; }
@@ -605,6 +624,8 @@ footer a { color: var(--accent); }
   .blog-hero { grid-template-columns: 1fr; gap: 1.5rem; }
   .article-layout { grid-template-columns: minmax(0, 760px); }
   .article-toc { position: static; }
+  .docs-layout { grid-template-columns: minmax(0, 760px); }
+  .docs-toc { position: static; }
   .case-layout { grid-template-columns: 1fr; }
   .case-aside { position: static; }
   .related-posts > div { grid-template-columns: 1fr 1fr; }
@@ -613,8 +634,9 @@ footer a { color: var(--accent); }
 }
 
 @media (max-width: 640px) {
+  :root { --section: 2rem; }
   .brand-copy small { display: none; }
-  .hero { padding-block: 2.5rem 3rem; }
+  .hero { padding-block: 2rem 0; margin-bottom: var(--section); }
   .hero h1 { font-size: clamp(2.3rem, 11vw, 3rem); }
   .hero-actions .button { width: 100%; }
   .section-heading { flex-direction: column; align-items: flex-start; gap: .5rem; }
@@ -624,6 +646,7 @@ footer a { color: var(--accent); }
   .post-row { grid-template-columns: 1fr; gap: .6rem; }
   .post-arrow { justify-self: start; }
   .related-posts > div { grid-template-columns: 1fr; }
+  .docs-layout { grid-template-columns: 1fr; }
   .architecture-flow { grid-template-columns: 1fr; }
   .authoring-note { grid-template-columns: 1fr; }
   .admin-heading { flex-direction: column; align-items: flex-start; }

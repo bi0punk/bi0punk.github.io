@@ -16,13 +16,24 @@ from flask import (
 )
 from markupsafe import escape
 
-from .content import get_blog_posts, get_portfolio
+from .content import get_blog_posts, get_portfolio, render_markdown_body
 
 bp = Blueprint("main", __name__)
 
 
 def portfolio_data():
     return get_portfolio(current_app.config["CONTENT_DIR"])
+
+
+def project_readme(project: dict) -> dict | None:
+    """Render the README embedded in a project page, if configured."""
+    readme = project.get("readme")
+    if not readme:
+        return None
+    path = Path(current_app.config["CONTENT_DIR"]) / readme
+    if not path.is_file():
+        return None
+    return render_markdown_body(path.read_text(encoding="utf-8"))
 
 
 @bp.get("/")
@@ -48,6 +59,7 @@ def project_detail(slug: str):
         project=project,
         projects=projects,
         related_posts=related_posts,
+        readme=project_readme(project),
     )
 
 
