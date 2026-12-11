@@ -1,20 +1,50 @@
 [
   {
-    "slug": "chile-sismos", "name": "Chile Sismos Analytics", "category": "ETL · Observabilidad", "status": "PIPELINE", "tags": ["Python", "Datos", "DevOps"],
-    "summary": "Pipeline que recolecta, enriquece y analiza actividad sísmica chilena con contexto meteorológico y temporal.",
-    "stack": ["Python", "Flask", "APIs", "SQLite", "Pandas"], "metric": "ETL histórico incremental",
-    "problem": "Los datos sísmicos aislados no entregan suficiente contexto para comparar eventos, fuentes meteorológicas y patrones temporales.",
-    "solution": "Proceso incremental que obtiene eventos, normaliza coordenadas y fechas, incorpora clima por ubicación y hora, estaciones del año y conserva datos para análisis histórico reproducible.",
-    "architecture": ["Ingesta de fuente sismológica", "Normalización y control de duplicados", "Enriquecimiento meteorológico por coordenada", "Persistencia y dashboard analítico"],
-    "results": ["Backfill de históricos faltantes", "Comparación entre fuentes meteorológicas", "Modelo preparado para nuevos enriquecimientos"]
+    "slug": "chile-sismos", "name": "Chile Sismos Analytics", "category": "ETL · Datos · ML", "status": "FASE 1", "tags": ["Python", "Datos", "DevOps"],
+    "summary": "Pipeline unificado de sismos y clima con 171.340 eventos primarios y una plataforma web FastAPI para explorar, mapear y analizar la actividad sísmica chilena.",
+    "stack": ["Python", "FastAPI", "SQLite", "Pandas", "scikit-learn", "XGBoost", "Leaflet"], "metric": "171.340 sismos primarios",
+    "problem": "Los eventos sísmicos aislados no permiten comparar fuentes, detectar duplicados ni cruzar la actividad con variables meteorológicas y tectónicas de forma reproducible.",
+    "solution": "Master sísmico saneado con procedencia CSN/USGS, collector unificado CSN + DMC + ERA5 cada cinco minutos, bundles de clima y una plataforma web de solo lectura con dashboard, mapa, ranking, explorador, tectónica y modelos experimentales.",
+    "architecture": ["Ingesta CSN/USGS y normalización UTC", "Deduplicación y master SQLite con verificación de integridad", "Collector unificado y bundles sismo + clima", "API y vistas FastAPI: dashboard, mapa, ranking, tectónica y ML"],
+    "results": ["171.547 eventos totales y 171.340 primarios", "Cobertura 1904–2026 con fuentes CSN y USGS", "Verificación de integridad PASS y ciclos de recolección OK", "Capa climática preparada; DMC/ERA5 pendiente de credenciales"],
+    "updated": "2026-08-24",
+    "repo_url": "",
+    "demo_url": "",
+    "highlights": [
+      "Master saneado con verificación de integridad PASS",
+      "Plataforma FastAPI con mapa, ranking, tectónica y modelos ML experimentales",
+      "Collector unificado e idempotente cada 5 minutos"
+    ],
+    "metrics": [
+      {"label": "Eventos totales", "value": "171.547", "source": "SQLite master"},
+      {"label": "Eventos primarios", "value": "171.340", "source": "SQLite master"},
+      {"label": "Cobertura", "value": "1904–2026", "source": "SQLite master"},
+      {"label": "Clima completo", "value": "0", "source": "earthquake_data_bundle"}
+    ],
+    "related_posts": ["chile-sismos-analytics"]
   },
   {
-    "slug": "dockscope", "name": "DockScope", "category": "Developer Tool · Linux", "status": "DISEÑADO", "tags": ["Python", "DevOps"],
-    "summary": "TUI orientada a teclado para inspeccionar contenedores, métricas y logs Docker desde una terminal Linux.",
-    "stack": ["Python", "Textual", "Docker SDK", "Pytest", "CI"], "metric": "Terminal-first",
-    "problem": "Administrar Docker mediante múltiples comandos dificulta mantener una vista consolidada y segura durante diagnóstico y operación.",
-    "solution": "Interfaz TUI con navegación rápida, logs en vivo, métricas, temas, auditoría y modo solo lectura para reducir errores operacionales.",
-    "architecture": ["Cliente Docker desacoplado", "Estado reactivo en Textual", "Streams de logs y métricas", "Políticas de solo lectura y auditoría"],
-    "results": ["Operación completa desde teclado", "Diseño testeable y modular", "Preparado para CI y empaquetado Linux"]
+    "slug": "dockscope", "name": "DockScope", "category": "Developer Tool · DevOps", "status": "v1.0.0", "tags": ["Python", "DevOps", "Docker"],
+    "summary": "TUI y CLI para inspeccionar contenedores Docker con logs, métricas, filtros, modo solo lectura por defecto y auditoría JSONL.",
+    "stack": ["Python", "Textual", "Rich", "Docker SDK", "Pytest", "GitHub Actions"], "metric": "TUI + CLI · 54 tests",
+    "problem": "Diagnosticar contenedores con múltiples comandos de Docker fragmenta la información y aumenta el riesgo de ejecutar acciones destructivas por error.",
+    "solution": "DockScope centraliza contenedores, detalle, logs y métricas en una TUI con filtros y una CLI scriptable. Las operaciones mutantes están deshabilitadas por defecto y requieren una bandera explícita y confirmación; toda operación queda en un JSONL de auditoría con permisos 0600.",
+    "architecture": ["Modelo ContainerInfo/ContainerStats sobre Docker SDK", "Capa docker_ops: listado, logs, stats y acciones", "TUI Textual con tabla, detalle, logs y métricas", "CLI Rich/JSON y auditoría append-only"],
+    "results": ["v1.0.0 pública en GitHub", "54 tests con Docker mockeado y 77% de cobertura", "Modo solo lectura por defecto y acciones opt-in", "Auditoría JSONL 0600 y CI con ruff, pytest y build"],
+    "updated": "2026-12-11",
+    "repo_url": "https://github.com/bi0punk/dockscope",
+    "demo_url": "",
+    "highlights": [
+      "Modo solo lectura por defecto; start/stop/restart requieren --allow-actions",
+      "Logs y métricas CPU/RAM/red/IO desde el Docker SDK",
+      "54 tests, 77% de cobertura y auditoría JSONL 0600"
+    ],
+    "metrics": [
+      {"label": "Versión", "value": "1.0.0", "source": "pyproject.toml"},
+      {"label": "Tests", "value": "54", "source": "pytest"},
+      {"label": "Cobertura", "value": "77%", "source": "pytest-cov"},
+      {"label": "LOC del paquete", "value": "1.188", "source": "wc -l"}
+    ],
+    "related_posts": ["dockscope-tui-docker"]
   }
 ]

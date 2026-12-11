@@ -2,6 +2,7 @@
 title: "LLM local en Linux con CPU y 16 GB de RAM: criterios reales"
 summary: "Cómo seleccionar cuantización, contexto y servidor de inferencia sin convertir el equipo en un benchmark inutilizable."
 published: 2026-08-12
+updated: 2026-12-11
 category: "IA local"
 tags: [LLM, Linux, CPU, GGUF, LM-Studio]
 level: "INICIAL / INTERMEDIO"

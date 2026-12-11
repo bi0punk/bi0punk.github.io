@@ -21,12 +21,14 @@ def test_public_export_links_and_artifacts(base_url, tmp_path):
     _, projects = get_portfolio(PROJECT_ROOT / "content")
     posts = get_blog_posts(PROJECT_ROOT / "content")
     assert len(terminal_data["projects"]) == len(projects)
-    assert len(terminal_data["posts"]) == len(posts)
-    for entry in terminal_data["projects"] + terminal_data["posts"]:
+    for entry in terminal_data["projects"]:
         assert entry["url"].startswith(f"{prefix}/")
         assert entry["url"].endswith("/")
         relative = entry["url"].removeprefix(f"{prefix}/")
         assert (output / relative / "index.html").is_file()
+
+    assert 'id="journal"' not in index
+    assert "Abrir bitácora" not in index
 
     blog = (output / "blog/index.html").read_text(encoding="utf-8")
     assert "data-static-blog" in blog

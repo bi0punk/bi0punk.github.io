@@ -1,7 +1,8 @@
 ---
-title: "Cómo construir un RAG híbrido para normativa técnica chilena"
+title: "Cómo construir un RAG híbrido para normativa técnica"
 summary: "Pipeline reproducible con OCR, FTS5, búsqueda vectorial y Reciprocal Rank Fusion para responder con trazabilidad por documento y página."
 published: 2026-08-28
+updated: 2026-12-11
 category: "IA aplicada"
 tags: [Python, RAG, OCR, FTS5, ChromaDB]
 level: "INTERMEDIO"
@@ -11,7 +12,7 @@ series: "RAG en producción"
 
 ## El problema que queremos resolver
 
-Los documentos normativos suelen estar distribuidos en archivos PDF extensos, algunos escaneados y otros con estructuras internas inconsistentes. Una búsqueda exclusivamente vectorial puede recuperar fragmentos conceptualmente similares, pero perder códigos exactos como `RIC-18`, artículos o números de oficio.
+Los documentos normativos suelen estar distribuidos en archivos PDF extensos, algunos escaneados y otros con estructuras internas inconsistentes. Una búsqueda exclusivamente vectorial puede recuperar fragmentos conceptualmente similares, pero perder códigos exactos como `ART-18`, artículos o números de oficio.
 
 La solución es combinar recuperación léxica y semántica, conservando siempre documento, página, sección y versión de la fuente.
 
@@ -57,7 +58,7 @@ Un chunk no debería ser solamente texto. Como mínimo debe conservar:
 | `document_id` | Identificar la fuente exacta |
 | `page` | Permitir trazabilidad visual |
 | `section` | Evitar mezclar obligaciones distintas |
-| `ric_code` | Mejorar búsquedas exactas |
+| `norm_code` | Mejorar búsquedas exactas |
 | `content_hash` | Detectar cambios y duplicados |
 
 La ventana puede incluir el título de la sección y un pequeño solapamiento, pero nunca debe cruzar de forma silenciosa entre documentos.
@@ -89,3 +90,5 @@ Primero valida recuperación, sin generación. Usa métricas como Hit@K, MRR y c
 - Mantener una suite de regresión antes de reindexar.
 
 El valor del RAG no está en conectar un PDF a un modelo, sino en construir un sistema trazable que pueda explicar de dónde obtuvo cada afirmación.
+
+> Ejemplo genérico: los códigos, documentos y métricas de este artículo no corresponden a un cliente ni a un corpus real.

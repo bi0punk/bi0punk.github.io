@@ -23,6 +23,31 @@
     </div>
   </header>
 
+  {% if projects %}
+  <section class="content-section section-shell" aria-label="Proyectos documentados">
+    <header class="section-heading">
+      <div><p class="command-label">$ ls ./projects</p><h2>Proyectos documentados</h2></div>
+      <p>Casos con código, arquitectura y resultados verificables.</p>
+    </header>
+    <div class="project-grid">
+      {% for project in projects %}
+      <article class="project-card" data-tags="{{ project.tags | join(' ') }}">
+        <p class="project-category">{{ project.category }}</p>
+        <h3>{{ project.name }}</h3>
+        <p>{{ project.summary }}</p>
+        <ul class="tech-list" aria-label="Tecnologías">
+          {% for tech in project.stack[:5] %}<li>{{ tech }}</li>{% endfor %}
+        </ul>
+        <div class="card-footer">
+          <span>{{ project.metric }}</span>
+          <a href="{{ url_for('main.project_detail', slug=project.slug) }}" aria-label="Ver caso {{ project.name }}">INSPECT →</a>
+        </div>
+      </article>
+      {% endfor %}
+    </div>
+  </section>
+  {% endif %}
+
   <form class="blog-toolbar" method="get" action="{{ url_for('main.blog_index') }}"{% if static_export %} data-static-blog{% endif %}>
     <label class="blog-search">
       <span aria-hidden="true">/</span>

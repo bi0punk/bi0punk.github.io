@@ -1,7 +1,8 @@
 ---
 title: "Estandarizar despliegues IIS con GitLab CI y Ansible"
-summary: "Diseño de un pipeline idempotente para UAT, Certificación y Producción, con configuración por ambiente, respaldos y validaciones operacionales."
+summary: "Diseño de un pipeline idempotente para staging, preproducción y producción, con configuración por ambiente, respaldos y validaciones operacionales."
 published: 2026-08-20
+updated: 2026-12-11
 category: "DevOps / SRE"
 tags: [GitLab, Ansible, IIS, Windows, CI-CD]
 level: "AVANZADO"
@@ -11,7 +12,7 @@ series: "Automatización productiva"
 
 ## Objetivo operacional
 
-El pipeline debe desplegar aplicaciones IIS de manera consistente en UAT, Certificación y Producción. Su función no es esconder el proceso, sino convertirlo en una secuencia controlada, observable y repetible.
+El pipeline debe desplegar aplicaciones IIS de manera consistente en staging, preproducción y producción. Su función no es esconder el proceso, sino convertirlo en una secuencia controlada, observable y repetible.
 
 Los principios principales son idempotencia, configuración explícita por ambiente, respaldo verificable y separación entre generación y despliegue.
 
@@ -27,8 +28,8 @@ deploy/
 │   ├── backup.yaml
 │   └── deploy.yaml
 └── config_files/
-    ├── uat/
-    ├── certificacion/
+    ├── staging/
+    ├── preproduccion/
     └── produccion/
 ```
 
@@ -90,3 +91,5 @@ El rollback debe usar el respaldo asociado al mismo pipeline. Nunca selecciones 
 - Logs estructurados sin credenciales.
 
 Un buen pipeline reduce trabajo manual, pero también reduce el número de decisiones improvisadas durante una ventana productiva.
+
+> Este runbook es un patrón genérico: no describe una infraestructura, empresa o cliente real.

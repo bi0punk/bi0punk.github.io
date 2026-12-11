@@ -57,7 +57,10 @@ def _commit_to_gitlab(changes: list[tuple[str, bytes]], message: str) -> None:
         )
         return
     if not config["GITLAB_API_URL"] or not config["GITLAB_PROJECT_ID"]:
-        flash("Configura GITLAB_API_URL y GITLAB_PROJECT_ID para sincronizar con GitLab.", "warning")
+        flash(
+            "Configura GITLAB_API_URL y GITLAB_PROJECT_ID para sincronizar con GitLab.",
+            "warning",
+        )
         return
     actions = gitlab.build_actions(
         changes,

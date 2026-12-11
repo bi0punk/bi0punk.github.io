@@ -1,7 +1,7 @@
 {% extends "base.html" %}
 {% block title %}{{ post.title }} · {{ profile.name }}{% endblock %}
 {% block description %}{{ post.summary }}{% endblock %}
-{% block head %}<meta property="og:type" content="article"><meta property="article:published_time" content="{{ post.published }}">{% if cover %}<meta property="og:image" content="{{ url_for('static', filename=cover, _external=True) }}">{% endif %}{% endblock %}
+{% block head %}<meta property="og:type" content="article"><meta property="article:published_time" content="{{ post.published }}">{% if post.get('updated') %}<meta property="article:modified_time" content="{{ post.updated }}">{% endif %}{% if cover %}<meta property="og:image" content="{{ url_for('static', filename=cover, _external=True) }}">{% endif %}{% endblock %}
 {% block body %}
 <canvas id="network-canvas" aria-hidden="true"></canvas>
 <header class="topbar">
@@ -13,7 +13,7 @@
 <main id="main-content" class="article-page section-shell">
   <header class="article-header">
     <p class="command-label">$ cat knowledge/{{ post.slug }}.md</p>
-    <div class="post-meta"><span>{{ post.category }}</span><time datetime="{{ post.published }}">{{ post.published.strftime('%d.%m.%Y') }}</time><span>{{ post.reading_time }} MIN DE LECTURA</span><span>{{ post.level }}</span></div>
+    <div class="post-meta"><span>{{ post.category }}</span><time datetime="{{ post.published }}">{{ post.published.strftime('%d.%m.%Y') }}</time>{% if post.get('updated') %}<span>ACTUALIZADO {{ post.updated }}</span>{% endif %}<span>{{ post.reading_time }} MIN DE LECTURA</span><span>{{ post.level }}</span></div>
     <h1>{{ post.title }}</h1>
     <p class="article-summary">{{ post.summary }}</p>
     <ul class="tag-list">{% for tag in post.tags %}<li>#{{ tag }}</li>{% endfor %}</ul>
@@ -27,6 +27,12 @@
     <article class="article-body">{{ post.body }}</article>
   </div>
 
+  {% if project %}
+  <section class="related-posts">
+    <p class="command-label">$ project inspect {{ project.slug }}</p><h2>Proyecto relacionado</h2>
+    <div><a href="{{ url_for('main.project_detail', slug=project.slug) }}"><span>{{ project.category }} · {{ project.status }}</span><strong>{{ project.name }}</strong><i>↗</i></a></div>
+  </section>
+  {% endif %}
   {% if related %}
   <section class="related-posts">
     <p class="command-label">$ find ./knowledge -related</p><h2>Continuar leyendo</h2>

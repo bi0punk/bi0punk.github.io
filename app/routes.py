@@ -28,7 +28,6 @@ def portfolio_data():
 @bp.get("/")
 def index():
     profile, projects = portfolio_data()
-    posts = get_blog_posts(current_app.config["CONTENT_DIR"])
     terminal_data = {
         "profile": {key: profile.get(key, "") for key in ("name", "role", "headline", "email")},
         "projects": [
@@ -38,14 +37,6 @@ def index():
                 "url": url_for("main.project_detail", slug=project["slug"]),
             }
             for project in projects
-        ],
-        "posts": [
-            {
-                "slug": post["slug"],
-                "category": post["category"],
-                "url": url_for("main.blog_detail", slug=post["slug"]),
-            }
-            for post in posts
         ],
     }
     return render_template(
@@ -59,8 +50,14 @@ def project_detail(slug: str):
     project = next((item for item in projects if item["slug"] == slug), None)
     if project is None:
         abort(404)
+    posts = get_blog_posts(current_app.config["CONTENT_DIR"])
+    related_posts = [post for post in posts if post.get("project") == slug]
     return render_template(
-        "project_detail.html", profile=profile, project=project, projects=projects
+        "project_detail.html",
+        profile=profile,
+        project=project,
+        projects=projects,
+        related_posts=related_posts,
     )
 
 
@@ -105,6 +102,10 @@ def blog_detail(slug: str):
         if item["slug"] != slug
         and (item["category"] == post["category"] or set(item["tags"]) & set(post["tags"]))
     ][:3]
+    project = next(
+        (item for item in projects if item["slug"] == post.get("project")),
+        None,
+    )
     cover = f"generated/blog/{slug}/cover-1200x630.png"
     return render_template(
         "blog/detail.html",
@@ -112,6 +113,7 @@ def blog_detail(slug: str):
         projects=projects,
         post=post,
         related=related,
+        project=project,
         cover=cover if (Path(current_app.static_folder) / cover).is_file() else None,
     )
 

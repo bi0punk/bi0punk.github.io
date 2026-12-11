@@ -23,10 +23,18 @@
       <section><h2>Resultados y aprendizajes</h2><ul class="result-list">{% for result in project.results %}<li>{{ result }}</li>{% endfor %}</ul></section>
     </div>
     <aside class="case-aside">
-      <div class="data-panel"><p>SYSTEM.INFO</p><dl><dt>Estado</dt><dd>{{ project.status }}</dd><dt>Área</dt><dd>{{ project.category }}</dd><dt>Métrica</dt><dd>{{ project.metric }}</dd><dt>Stack</dt><dd>{{ project.stack | join(', ') }}</dd></dl></div>
+      <div class="data-panel"><p>SYSTEM.INFO</p><dl><dt>Estado</dt><dd>{{ project.status }}</dd><dt>Área</dt><dd>{{ project.category }}</dd><dt>Métrica</dt><dd>{{ project.metric }}</dd>{% if project.get('updated') %}<dt>Actualizado</dt><dd>{{ project.updated }}</dd>{% endif %}<dt>Stack</dt><dd>{{ project.stack | join(', ') }}</dd>{% for item in project.get('metrics', []) %}<dt>{{ item.label }}</dt><dd>{{ item.value }}</dd>{% endfor %}</dl></div>
+      {% if project.get('repo_url') %}<a class="button primary full" href="{{ project.repo_url }}" target="_blank" rel="noopener noreferrer">Ver repositorio ↗</a>{% endif %}
+      {% if project.get('demo_url') %}<a class="button ghost full" href="{{ project.demo_url }}" target="_blank" rel="noopener noreferrer">Ver demo ↗</a>{% endif %}
       <a class="button ghost full" href="{{ url_for('main.index') }}#contact">Consultar por este proyecto</a>
     </aside>
   </div>
+  {% if related_posts %}
+  <section class="related-posts">
+    <p class="command-label">$ find ./knowledge -related</p><h2>Artículos relacionados</h2>
+    <div>{% for item in related_posts %}<a href="{{ url_for('main.blog_detail', slug=item.slug) }}"><span>{{ item.category }} · {{ item.reading_time }} MIN</span><strong>{{ item.title }}</strong><i>↗</i></a>{% endfor %}</div>
+  </section>
+  {% endif %}
 </main>
 <footer><span>{{ profile.handle }}@linux:~/projects/{{ project.slug }}$</span><span>Flask + Three.js</span></footer>
 {% endblock %}

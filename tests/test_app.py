@@ -13,13 +13,18 @@ def test_homepage_renders():
     assert response.status_code == 200
     assert b"Chile Sismos Analytics" in response.data
     assert b"interactive-terminal" in response.data
+    html = response.get_data(as_text=True)
+    assert 'id="journal"' not in html
+    assert "Abrir bitácora" not in html
 
 
 def test_project_detail():
     client = create_app({"TESTING": True}).test_client()
     response = client.get("/projects/chile-sismos")
     assert response.status_code == 200
-    assert "ETL histórico incremental" in response.get_data(as_text=True)
+    html = response.get_data(as_text=True)
+    assert "171.340" in html
+    assert "chile-sismos-analytics" in html
 
 
 def test_health_and_missing_page():
@@ -40,7 +45,7 @@ def test_blog_index_detail_api_and_feed():
     assert b"EN ESTA" in detail.data
 
     posts = client.get("/api/blog").json
-    assert len(posts) == 3
+    assert len(posts) == 5
     assert posts[0]["reading_time"] >= 1
 
     feed = client.get("/blog/feed.xml")
