@@ -12,6 +12,50 @@
     "linkedin": ""
   },
   "meta_description": "Portafolio de Enrique Suárez: desarrollo Python, Flask, Django, DevOps, SRE, automatización, datos, RAG e inteligencia artificial aplicada.",
+  "capabilities": [
+    {
+      "area": "Datos",
+      "name": "Pipelines de datos confiables",
+      "summary": "Ingesta, normalización y deduplicación con trazabilidad para que los datos lleguen completos y reproducibles a analítica y dashboards.",
+      "deliverables": ["Collectors incrementales e idempotentes", "Backfill, control de calidad y datasets de referencia", "Modelo SQLite/PostgreSQL listo para consulta"],
+      "stack": ["Python", "SQL", "SQLite", "PostgreSQL", "Pandas"]
+    },
+    {
+      "area": "DevOps",
+      "name": "Despliegues automatizados",
+      "summary": "Pipelines idempotentes con configuración por entorno, respaldos, health checks y rollback para reducir el riesgo en cada entrega.",
+      "deliverables": ["CI/CD en GitLab o GitHub Actions", "Ansible, Docker y configuración por ambiente", "Validación post-deploy y rollback verificable"],
+      "stack": ["GitLab CI", "GitHub Actions", "Ansible", "Docker", "Nginx"]
+    },
+    {
+      "area": "SRE",
+      "name": "Observabilidad y causa raíz",
+      "summary": "Revisión de logs, métricas y alertas para pasar del síntoma a la causa: qué cambió, cuándo y por qué.",
+      "deliverables": ["Correlación de logs y eventos", "Alertas y health checks accionables", "Runbooks y análisis post-incidente"],
+      "stack": ["Linux", "Docker", "Logs", "Métricas", "Bash"]
+    },
+    {
+      "area": "Automatización",
+      "name": "Operación sin trabajo manual",
+      "summary": "Scripts y jobs que eliminan tareas repetitivas: backups, reportes, integraciones y procesos programados.",
+      "deliverables": ["Automatización de backups y tareas programadas", "Integraciones entre APIs y sistemas internos", "Validación y logs de cada ejecución"],
+      "stack": ["Python", "Bash", "PowerShell", "Playwright", "systemd"]
+    },
+    {
+      "area": "Backend",
+      "name": "Aplicaciones Python mantenibles",
+      "summary": "APIs y backoffice con Flask, FastAPI o Django, diseño modular, pruebas y foco en mantenibilidad.",
+      "deliverables": ["APIs REST y paneles internos", "Modelado de datos y migraciones", "Tests, linting y empaquetado"],
+      "stack": ["Python", "Flask", "FastAPI", "Django", "PostgreSQL", "Pytest"]
+    },
+    {
+      "area": "IA aplicada",
+      "name": "IA con evidencia y trazabilidad",
+      "summary": "RAG, OCR y LLM locales con evaluación, citas de fuente y fallback determinístico; sin respuestas sin evidencia.",
+      "deliverables": ["Búsqueda híbrida y recuperación trazable", "OCR y extracción documental", "Evaluación con casos reales y fallback"],
+      "stack": ["Python", "RAG", "OCR", "LLM locales", "ChromaDB", "scikit-learn"]
+    }
+  ],
   "skills": [
     {"icon": "PY", "name": "Python & Backend", "items": ["Python", "Flask", "Django", "FastAPI", "REST APIs", "SQLAlchemy"]},
     {"icon": "OP", "name": "DevOps & SRE", "items": ["Linux", "Docker", "GitLab CI/CD", "Ansible", "Nginx", "IIS", "Kubernetes"]},

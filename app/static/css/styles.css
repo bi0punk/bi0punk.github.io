@@ -312,6 +312,18 @@ img { max-width: 100%; height: auto; }
 .skill-group h3 { margin: .35rem 0 .45rem; font-size: 1rem; }
 .skill-group p { margin: 0; color: var(--muted); font-size: .86rem; }
 
+.capability-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+.capability-card {
+  padding: 1.25rem; border: 1px solid var(--line); border-radius: var(--radius);
+  background: var(--surface);
+}
+.capability-card h3 { margin: .35rem 0 .5rem; font-size: 1.08rem; }
+.capability-card > p:not(.project-category) { margin-bottom: .7rem; color: var(--muted); font-size: .9rem; }
+.capability-list { display: grid; gap: .35rem; margin: .75rem 0 1rem; padding: 0; list-style: none; }
+.capability-list li { position: relative; padding-left: 1rem; color: var(--muted); font-size: .85rem; }
+.capability-list li::before { content: "→"; position: absolute; left: 0; color: var(--accent); }
+.capability-card .tech-list { margin: 0; }
+
 /* Notes preview */
 .notes-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; }
 .note-card {
@@ -606,7 +618,7 @@ footer a { color: var(--accent); }
   .hero h1 { font-size: clamp(2.3rem, 11vw, 3rem); }
   .hero-actions .button { width: 100%; }
   .section-heading { flex-direction: column; align-items: flex-start; gap: .5rem; }
-  .project-grid, .skill-matrix, .notes-grid { grid-template-columns: 1fr; }
+  .project-grid, .skill-matrix, .notes-grid, .capability-grid { grid-template-columns: 1fr; }
   .contact-section { flex-direction: column; align-items: stretch; }
   .contact-actions { min-width: 0; }
   .post-row { grid-template-columns: 1fr; gap: .6rem; }

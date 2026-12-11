@@ -70,12 +70,28 @@
     </div>
   </section>
 
-  <section id="skills" class="content-section section-shell split-section">
-    <div class="section-heading vertical">
-      <p class="command-label">Capacidades</p>
-      <h2>Dónde aporto</h2>
-      <p>Desarrollo, infraestructura y datos con foco en sistemas que tienen que funcionar.</p>
+  <section id="skills" class="content-section section-shell">
+    <header class="section-heading">
+      <div><p class="command-label">Capacidades</p><h2>Qué resuelvo</h2></div>
+      <p>No empiezo por la tecnología: empiezo por el problema. Pipelines, despliegues, observabilidad y automatización con evidencia.</p>
+    </header>
+    {% if profile.capabilities %}
+    <div class="capability-grid">
+      {% for capability in profile.capabilities %}
+      <article class="capability-card">
+        <p class="project-category">{{ capability.area }}</p>
+        <h3>{{ capability.name }}</h3>
+        <p>{{ capability.summary }}</p>
+        <ul class="capability-list">
+          {% for item in capability.deliverables %}<li>{{ item }}</li>{% endfor %}
+        </ul>
+        <ul class="tech-list" aria-label="Tecnologías">
+          {% for tech in capability.stack %}<li>{{ tech }}</li>{% endfor %}
+        </ul>
+      </article>
+      {% endfor %}
     </div>
+    {% else %}
     <div class="skill-matrix">
       {% for group in profile.skills %}
       <article class="skill-group">
@@ -85,6 +101,7 @@
       </article>
       {% endfor %}
     </div>
+    {% endif %}
   </section>
 
   <section id="notes" class="content-section section-shell">

@@ -19,6 +19,10 @@ def test_homepage_renders():
     assert "terminal-form" not in html
     assert 'id="journal"' not in html
     assert "Abrir bitácora" not in html
+    assert "Qué resuelvo" in html
+    assert "Pipelines de datos" in html
+    assert "Despliegues automatizados" in html
+    assert "causa raíz" in html
 
 
 def test_project_detail():
