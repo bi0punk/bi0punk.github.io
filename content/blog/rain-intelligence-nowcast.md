@@ -64,6 +64,8 @@ Los model cards del repositorio registran, sobre test final intacto:
 
 El nowcast de 1 h es el horizonte más fuerte; el de 24 h es más difícil, como era esperable. La decisión binaria depende del perfil operativo y nunca reemplaza el análisis meteorológico oficial.
 
+Los model cards corresponden a entrenamientos del **2026-11-25** (1 h) y **2026-07-14** (24 h). Se muestran como referencia del test final intacto, no como un benchmark continuo.
+
 ## Estación y verificación
 
 La estación local se integra por HTTP, ya sea de forma directa o mediante el panel `estacion-meteo`. Cada observación se persiste y se cruza con el pronóstico correspondiente para calcular bias, MAE y contingencia de lluvia.
