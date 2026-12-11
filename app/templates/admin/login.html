@@ -1,19 +1,19 @@
 {% extends "base.html" %}
-{% block title %}Acceso editorial · Portfolio OS{% endblock %}
+{% block title %}Acceso editorial · {{ profile.name if profile else 'Portafolio' }}{% endblock %}
 {% block body %}
 <main class="admin-login">
   <section class="admin-login-panel">
-    <div class="admin-kicker">PORTFOLIO.OS / SECURE CONSOLE</div>
+    <div class="admin-kicker">Panel editorial</div>
     <h1>Panel editorial</h1>
-    <p>Generación, revisión y publicación controlada de la bitácora técnica.</p>
+    <p>Generación, revisión y publicación controlada de la notas técnicas.</p>
     {% include "admin/partials/flashes.html" %}
     {% if not configured %}<div class="admin-alert warning">El acceso aún no está configurado. Genera un hash con <code>python blogctl.py hash-password</code> y define <code>BLOG_ADMIN_PASSWORD_HASH</code>.</div>{% endif %}
     <form method="post" class="admin-form">
       <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
       <label>Contraseña administrativa<input type="password" name="password" required autocomplete="current-password"></label>
-      <button class="button primary" type="submit">AUTHENTICATE →</button>
+      <button class="button primary" type="submit">Entrar</button>
     </form>
-    <a class="back-link" href="{{ url_for('main.blog_index') }}">← volver a la bitácora</a>
+    <a class="back-link" href="{{ url_for('main.blog_index') }}">← volver a las notas</a>
   </section>
 </main>
 {% endblock %}

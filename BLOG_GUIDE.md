@@ -1,6 +1,6 @@
-# Guía para publicar en la bitácora
+# Guía para publicar en Notas técnicas
 
-La bitácora lee archivos Markdown desde `content/blog/`. No necesitas modificar Python, rutas ni plantillas para publicar.
+Notas técnicas lee archivos Markdown desde `content/blog/`. No necesitas modificar Python, rutas ni plantillas para publicar.
 
 ## Crear una entrada
 

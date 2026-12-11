@@ -1,7 +1,7 @@
 {% extends "admin/layout.html" %}
 {% block admin_title %}{{ entry.metadata.title }}{% endblock %}
 {% block admin_content %}
-<header class="admin-heading entry-heading"><div><p class="command-label">$ editorial inspect {{ entry.slug }}</p><div class="post-meta"><span class="state state-{{ entry.state }}">{{ entry.state }}</span><span>{{ entry.metadata.type }}</span><span>{{ entry.metadata.generated_with }}</span></div><h1>{{ entry.metadata.title }}</h1><p>{{ entry.metadata.summary }}</p></div><div class="score-ring {% if report.score >= 90 %}good{% elif report.score >= 75 %}medium{% else %}low{% endif %}"><strong>{{ report.score }}</strong><span>QUALITY</span></div></header>
+<header class="admin-heading entry-heading"><div><p class="command-label">Entrada</p><div class="post-meta"><span class="state state-{{ entry.state }}">{{ entry.state }}</span><span>{{ entry.metadata.type }}</span><span>{{ entry.metadata.generated_with }}</span></div><h1>{{ entry.metadata.title }}</h1><p>{{ entry.metadata.summary }}</p></div><div class="score-ring {% if report.score >= 90 %}good{% elif report.score >= 75 %}medium{% else %}low{% endif %}"><strong>{{ report.score }}</strong><span>Calidad</span></div></header>
 
 <section class="validation-grid">
   <div><span>ERRORS</span><strong>{{ report.errors | length }}</strong>{% for message in report.errors %}<p>{{ message }}</p>{% endfor %}</div>

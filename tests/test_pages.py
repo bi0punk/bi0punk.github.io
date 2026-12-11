@@ -1,5 +1,3 @@
-import json
-import re
 from urllib.parse import urlsplit
 from xml.etree import ElementTree
 
@@ -16,17 +14,16 @@ def test_public_export_links_and_artifacts(base_url, tmp_path):
     prefix = urlsplit(base_url).path
 
     index = (output / "index.html").read_text(encoding="utf-8")
-    terminal = re.search(r'id="portfolio-data" type="application/json">(.*?)</script>', index)
-    terminal_data = json.loads(terminal[1])
     _, projects = get_portfolio(PROJECT_ROOT / "content")
     posts = get_blog_posts(PROJECT_ROOT / "content")
-    assert len(terminal_data["projects"]) == len(projects)
-    for entry in terminal_data["projects"]:
-        assert entry["url"].startswith(f"{prefix}/")
-        assert entry["url"].endswith("/")
-        relative = entry["url"].removeprefix(f"{prefix}/")
-        assert (output / relative / "index.html").is_file()
+    for project in projects:
+        slug = project["slug"]
+        assert (output / "projects" / slug / "index.html").is_file()
+        assert f'href="{prefix}/projects/{slug}/"' in index
 
+    assert "Notas técnicas" in index
+    assert "network-canvas" not in index
+    assert "terminal-form" not in index
     assert 'id="journal"' not in index
     assert "Abrir bitácora" not in index
 
@@ -34,6 +31,7 @@ def test_public_export_links_and_artifacts(base_url, tmp_path):
     assert "data-static-blog" in blog
     assert f"{prefix}/static/js/blog-search.js" in blog
     assert (output / "static/js/blog-search.js").is_file()
+    assert (output / "static/favicon.svg").is_file()
     assert (output / ".nojekyll").is_file()
     assert not (output / "blog/admin").exists()
     assert not (output / "content").exists()

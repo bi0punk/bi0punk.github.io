@@ -1,9 +1,10 @@
 {% extends "base.html" %}
-{% block title %}404 · Recurso no encontrado{% endblock %}
+{% block title %}404 · Página no encontrada{% endblock %}
 {% block body %}
-<main class="error-page">
-  <p class="command-label">$ locate requested_resource</p>
-  <h1>404</h1><p>bash: recurso no encontrado</p>
-  <a class="button primary" href="{{ url_for('main.index') }}">cd ~/portfolio</a>
+<main class="error-page section-shell">
+  <p class="command-label">404</p>
+  <h1>Página no encontrada</h1>
+  <p>La URL no existe o el contenido cambió de lugar.</p>
+  <a class="button primary" href="{{ url_for('main.index') }}">Volver al inicio</a>
 </main>
 {% endblock %}

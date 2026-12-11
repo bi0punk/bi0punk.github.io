@@ -1,9 +1,16 @@
 {
   "name": "Enrique Suárez",
   "handle": "enrique.dev",
+  "initials": "ES",
   "role": "Python Developer · DevOps/SRE · Applied AI",
   "headline": "Convierto problemas operativos complejos en software mantenible: aplicaciones Python, automatización, plataformas de datos e infraestructura productiva.",
   "email": "",
+  "location": "Vallenar · Atacama · Chile",
+  "availability": "Disponible para nuevos proyectos",
+  "links": {
+    "github": "https://github.com/bi0punk",
+    "linkedin": ""
+  },
   "meta_description": "Portafolio de Enrique Suárez: desarrollo Python, Flask, Django, DevOps, SRE, automatización, datos, RAG e inteligencia artificial aplicada.",
   "skills": [
     {"icon": "PY", "name": "Python & Backend", "items": ["Python", "Flask", "Django", "FastAPI", "REST APIs", "SQLAlchemy"]},

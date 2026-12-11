@@ -1,7 +1,7 @@
 {% extends "admin/layout.html" %}
 {% block admin_title %}Cargar post{% endblock %}
 {% block admin_content %}
-<header class="admin-heading compact"><div><p class="command-label">$ blogctl quick-publish</p><h1>Cargar post</h1><p>Pega un Markdown o QMD con frontmatter y pulsa <strong>CARGAR</strong>. Equivale al botón primario del job <code>publish_blog</code>: renderiza Quarto, publica y commitea a GitLab.</p></div></header>
+<header class="admin-heading compact"><div><p class="command-label">Carga rápida</p><h1>Cargar post</h1><p>Pega un Markdown o QMD con frontmatter y pulsa <strong>CARGAR</strong>. Equivale al botón primario del job <code>publish_blog</code>: renderiza Quarto, publica y commitea a GitLab.</p></div></header>
 <form method="post" enctype="multipart/form-data" class="generator-layout">
   <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
   <section class="generator-main">

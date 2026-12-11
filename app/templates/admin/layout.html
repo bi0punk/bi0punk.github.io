@@ -1,10 +1,10 @@
 {% extends "base.html" %}
-{% block title %}{% block admin_title %}Editor{% endblock %} · Portfolio OS{% endblock %}
+{% block title %}{% block admin_title %}Panel editorial{% endblock %} · {{ profile.name if profile else 'Portafolio' }}{% endblock %}
 {% block body %}
 <header class="admin-topbar">
-  <a class="brand" href="{{ url_for('admin.dashboard') }}"><span class="brand-mark">&gt;_</span><span>EDITORIAL.OS</span></a>
-  <nav><a href="{{ url_for('admin.dashboard') }}">COLA</a><a href="{{ url_for('admin.create') }}">NUEVA ENTRADA</a><a href="{{ url_for('quick_publish.index') }}">CARGAR</a><a href="{{ url_for('main.blog_index') }}">VER BLOG ↗</a></nav>
-  <form method="post" action="{{ url_for('admin.logout') }}"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button class="icon-button" type="submit">SALIR</button></form>
+  <a class="brand" href="{{ url_for('admin.dashboard') }}"><span class="brand-mark">{{ profile.initials if profile else 'ES' }}</span><span>Panel editorial</span></a>
+  <nav><a href="{{ url_for('admin.dashboard') }}">Cola</a><a href="{{ url_for('admin.create') }}">Nueva entrada</a><a href="{{ url_for('quick_publish.index') }}">Cargar</a><a href="{{ url_for('main.blog_index') }}">Ver sitio ↗</a></nav>
+  <form method="post" action="{{ url_for('admin.logout') }}"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button class="icon-button" type="submit">Salir</button></form>
 </header>
 <main class="admin-shell">
   {% include "admin/partials/flashes.html" %}

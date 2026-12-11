@@ -40,6 +40,11 @@
     filterPosts();
   }
 
+  let inputTimer;
+  query.addEventListener("input", () => {
+    clearTimeout(inputTimer);
+    inputTimer = setTimeout(filterPosts, 120);
+  });
   form.addEventListener("submit", (event) => {
     event.preventDefault();
     applyFilters();

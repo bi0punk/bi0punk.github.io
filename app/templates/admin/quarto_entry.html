@@ -1,7 +1,7 @@
 {% extends "admin/layout.html" %}
 {% block admin_title %}Quarto · {{ entry.metadata.title }}{% endblock %}
 {% block admin_content %}
-<header class="admin-heading entry-heading"><div><p class="command-label">$ quarto inspect {{ entry.slug }}.qmd</p><div class="post-meta"><span class="state state-{{ entry.state }}">{{ entry.state }}</span><span>{{ entry.metadata.jupyter | default('python3') }}</span><span>render={{ entry.metadata.render_status | default('pending') }}</span></div><h1>{{ entry.metadata.title }}</h1><p>{{ entry.metadata.summary }}</p></div><div class="score-ring {% if report.score >= 90 %}good{% elif report.score >= 75 %}medium{% else %}low{% endif %}"><strong>{{ report.score }}</strong><span>QUALITY</span></div></header>
+<header class="admin-heading entry-heading"><div><p class="command-label">Entrada Quarto</p><div class="post-meta"><span class="state state-{{ entry.state }}">{{ entry.state }}</span><span>{{ entry.metadata.jupyter | default('python3') }}</span><span>render={{ entry.metadata.render_status | default('pending') }}</span></div><h1>{{ entry.metadata.title }}</h1><p>{{ entry.metadata.summary }}</p></div><div class="score-ring {% if report.score >= 90 %}good{% elif report.score >= 75 %}medium{% else %}low{% endif %}"><strong>{{ report.score }}</strong><span>Calidad</span></div></header>
 
 <section class="validation-grid quarto-validation">
   <div><span>CODE BLOCKS</span><strong>{{ scan.executable_blocks }}</strong><p>{{ 'Requieren aprobación para ejecutarse.' if scan.requires_approval else 'No hay bloques ejecutables.' }}</p></div>

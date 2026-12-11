@@ -115,6 +115,11 @@ def build_pages(base_url: str, output: Path) -> None:
 
         for folder in ("css", "fonts", "js"):
             copy_assets(source / folder, artifact / "static" / folder)
+        for asset in ("favicon.svg",):
+            path = source / asset
+            if path.is_file():
+                (artifact / "static").mkdir(parents=True, exist_ok=True)
+                shutil.copy2(path, artifact / "static" / asset)
         for folder in ("blog", "quarto"):
             for post in posts:
                 relative = Path("generated") / folder / post["slug"]

@@ -12,8 +12,11 @@ def test_homepage_renders():
     response = client.get("/")
     assert response.status_code == 200
     assert b"Chile Sismos Analytics" in response.data
-    assert b"interactive-terminal" in response.data
+    assert b'id="home"' in response.data
+    assert b"Ver casos de estudio" in response.data
     html = response.get_data(as_text=True)
+    assert "network-canvas" not in html
+    assert "terminal-form" not in html
     assert 'id="journal"' not in html
     assert "Abrir bitácora" not in html
 
@@ -42,7 +45,7 @@ def test_blog_index_detail_api_and_feed():
     detail = client.get("/blog/rag-hibrido-normativa-chile")
     assert detail.status_code == 200
     assert b"Reciprocal Rank Fusion" in detail.data
-    assert b"EN ESTA" in detail.data
+    assert "En esta nota" in detail.get_data(as_text=True)
 
     posts = client.get("/api/blog").json
     assert len(posts) == 5

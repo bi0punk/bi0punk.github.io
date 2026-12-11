@@ -1,40 +1,83 @@
 {% extends "base.html" %}
 {% block title %}{{ project.name }} · {{ profile.name }}{% endblock %}
 {% block body %}
-<canvas id="network-canvas" aria-hidden="true"></canvas>
-<header class="topbar">
-  <a class="brand" href="{{ url_for('main.index') }}"><span class="brand-mark">&gt;_</span><span>{{ profile.handle }}</span></a>
-  <nav><a href="{{ url_for('main.index') }}#projects">← proyectos</a><a href="{{ url_for('main.blog_index') }}">bitácora</a></nav>
-  <div class="system-controls"><button id="theme-toggle" class="icon-button" type="button">GREEN</button><button id="fx-toggle" class="icon-button" type="button" aria-pressed="true">FX ON</button></div>
-</header>
+{% include "partials/topbar.html" %}
 <main id="main-content" class="case-page section-shell">
   <header class="case-hero">
-    <p class="command-label">$ project inspect {{ project.slug }}</p>
-    <div class="case-meta"><span>{{ project.category }}</span><span>{{ project.status }}</span></div>
+    <a class="back-link" href="{{ url_for('main.index') }}#projects">← Volver a trabajo</a>
+    <div class="case-meta">
+      <span>{{ project.category }}</span>
+      <span>{{ project.status }}</span>
+      {% if project.get('updated') %}<span>Actualizado {{ project.updated }}</span>{% endif %}
+    </div>
     <h1>{{ project.name }}</h1>
     <p>{{ project.summary }}</p>
-    <ul class="tech-list">{% for tech in project.stack %}<li>{{ tech }}</li>{% endfor %}</ul>
+    <ul class="tech-list" aria-label="Tecnologías">
+      {% for tech in project.stack %}<li>{{ tech }}</li>{% endfor %}
+    </ul>
   </header>
+
   <div class="case-layout">
     <div class="case-main">
-      <section><h2>El desafío</h2><p>{{ project.problem }}</p></section>
-      <section><h2>Solución implementada</h2><p>{{ project.solution }}</p></section>
-      <section><h2>Cómo funciona</h2><ol class="architecture-flow">{% for step in project.architecture %}<li><span>{{ loop.index }}</span>{{ step }}</li>{% endfor %}</ol></section>
-      <section><h2>Resultados y aprendizajes</h2><ul class="result-list">{% for result in project.results %}<li>{{ result }}</li>{% endfor %}</ul></section>
+      <section><h2>Contexto</h2><p>{{ project.problem }}</p></section>
+      <section><h2>Solución</h2><p>{{ project.solution }}</p></section>
+      <section>
+        <h2>Arquitectura</h2>
+        <ol class="architecture-flow">
+          {% for step in project.architecture %}<li><span>{{ loop.index }}</span>{{ step }}</li>{% endfor %}
+        </ol>
+      </section>
+      <section>
+        <h2>Resultados</h2>
+        <ul class="result-list">
+          {% for result in project.results %}<li>{{ result }}</li>{% endfor %}
+        </ul>
+      </section>
     </div>
+
     <aside class="case-aside">
-      <div class="data-panel"><p>SYSTEM.INFO</p><dl><dt>Estado</dt><dd>{{ project.status }}</dd><dt>Área</dt><dd>{{ project.category }}</dd><dt>Métrica</dt><dd>{{ project.metric }}</dd>{% if project.get('updated') %}<dt>Actualizado</dt><dd>{{ project.updated }}</dd>{% endif %}<dt>Stack</dt><dd>{{ project.stack | join(', ') }}</dd>{% for item in project.get('metrics', []) %}<dt>{{ item.label }}</dt><dd>{{ item.value }}</dd>{% endfor %}</dl></div>
-      {% if project.get('repo_url') %}<a class="button primary full" href="{{ project.repo_url }}" target="_blank" rel="noopener noreferrer">Ver repositorio ↗</a>{% endif %}
-      {% if project.get('demo_url') %}<a class="button ghost full" href="{{ project.demo_url }}" target="_blank" rel="noopener noreferrer">Ver demo ↗</a>{% endif %}
-      <a class="button ghost full" href="{{ url_for('main.index') }}#contact">Consultar por este proyecto</a>
+      <div class="data-panel">
+        <p>Ficha del proyecto</p>
+        <dl>
+          <dt>Estado</dt><dd>{{ project.status }}</dd>
+          <dt>Área</dt><dd>{{ project.category }}</dd>
+          <dt>Métrica</dt><dd>{{ project.metric }}</dd>
+          {% if project.get('updated') %}<dt>Actualizado</dt><dd>{{ project.updated }}</dd>{% endif %}
+          <dt>Stack</dt><dd>{{ project.stack | join(', ') }}</dd>
+          {% for item in project.get('metrics', []) %}
+          <dt>{{ item.label }}</dt><dd>{{ item.value }}</dd>
+          {% endfor %}
+        </dl>
+      </div>
+      {% if project.get('repo_url') %}
+      <a class="button primary full" href="{{ project.repo_url }}" target="_blank" rel="noopener noreferrer">Ver repositorio ↗</a>
+      {% endif %}
+      {% if project.get('demo_url') %}
+      <a class="button ghost full" href="{{ project.demo_url }}" target="_blank" rel="noopener noreferrer">Ver demo ↗</a>
+      {% endif %}
+      <a class="button ghost full" href="{{ url_for('main.index') }}#contact">Conversar sobre este proyecto</a>
     </aside>
   </div>
+
   {% if related_posts %}
   <section class="related-posts">
-    <p class="command-label">$ find ./knowledge -related</p><h2>Artículos relacionados</h2>
-    <div>{% for item in related_posts %}<a href="{{ url_for('main.blog_detail', slug=item.slug) }}"><span>{{ item.category }} · {{ item.reading_time }} MIN</span><strong>{{ item.title }}</strong><i>↗</i></a>{% endfor %}</div>
+    <p class="command-label">Notas relacionadas</p>
+    <h2>Sobre este proyecto</h2>
+    <div>
+      {% for item in related_posts %}
+      <a href="{{ url_for('main.blog_detail', slug=item.slug) }}">
+        <span>{{ item.category }} · {{ item.reading_time }} MIN</span>
+        <strong>{{ item.title }}</strong>
+        <i>Leer nota →</i>
+      </a>
+      {% endfor %}
+    </div>
   </section>
   {% endif %}
 </main>
-<footer><span>{{ profile.handle }}@linux:~/projects/{{ project.slug }}$</span><span>Flask + Three.js</span></footer>
+
+<footer>
+  <span>© <span id="year"></span> {{ profile.name }}</span>
+  <span><a href="{{ url_for('main.index') }}">Portfolio</a> · Flask</span>
+</footer>
 {% endblock %}

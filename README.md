@@ -1,20 +1,20 @@
-# Portfolio Terminal Flask v3.1
+# Portfolio Flask v3.2
 
-Portafolio profesional retrofuturista con Flask, Three.js y un laboratorio editorial híbrido Markdown + Quarto.
+Portafolio técnico-corporativo con Flask, modo claro/oscuro automático y un laboratorio editorial híbrido Markdown + Quarto.
 
-La interfaz v3.1 usa una dirección visual más minimalista: superficies planas, menos movimiento, jerarquía tipográfica más clara y Three.js reducido a una ambientación sutil.
+La interfaz v3.2 prioriza claridad y evidencia: tipografía IBM Plex Sans + JetBrains Mono, superficies planas, un solo acento, navegación simple y contenido verificable. Sin fondos 3D, terminal falsa ni efectos de neón.
 
 ## Diagrama de funcionamiento
 
 ```mermaid
 flowchart TD
     subgraph Usuario
-        TERM[Terminal interactiva help/whoami/projects/…]
-        BLOG[Blog y casos de estudio]
+        WEB[Navegación pública: inicio, proyectos y notas]
+        BLOG[Notas técnicas y casos de estudio]
         ADMIN[Panel /blog/admin protegido]
     end
 
-    TERM --> API[Flask app wsgi.py]
+    WEB --> API[Flask app wsgi.py]
     BLOG --> API
     ADMIN --> API
 
@@ -51,17 +51,15 @@ quarto_engine/       # pipeline, runner, scanner, publisher, storage (Quarto)
 deploy/ docker/      # Docker endurecido + Gunicorn
 ```
 
-- Terminal con `help`, `whoami`, `projects`, `open`, `skills`, `contact`, `theme` y `clear`.
-- Three.js: grid 3D, partículas, núcleo y red de proyectos.
-- Temas Green, Amber y Cyan.
-- Filtros por Python, IA/RAG, DevOps y datos.
-- Casos de estudio individuales.
-- Bitácora Markdown con buscador, categorías, tabla de contenidos, relacionados y RSS.
+- Diseño claro/oscuro automático con `prefers-color-scheme`.
+- Navegación pública: trabajo seleccionado, capacidades, notas técnicas y contacto.
+- Casos de estudio con contexto, arquitectura, resultados y ficha de proyecto.
+- Notas técnicas Markdown con buscador en vivo, categorías, tabla de contenidos, relacionados y RSS.
 - Pipeline editorial con LM Studio, fallback local, sanitización, quality score y portadas automáticas.
 - Fuentes `.qmd`, código reproducible, render GFM, logs y publicación automática al blog.
 - Puerta de ejecución: escaneo estático, aprobación explícita y render seguro sin código por defecto.
 - Panel protegido en `/blog/admin` con edición, revisión, programación y publicación.
-- Respeto por `prefers-reduced-motion` y control `FX ON/OFF`.
+- `prefers-reduced-motion`, foco visible y navegación móvil accesible.
 - API JSON en `/api/projects` y health check en `/health`.
 - Docker endurecido, Gunicorn y tests con Pytest.
 
@@ -133,13 +131,13 @@ El panel no habilita contraseñas planas en producción. Configura `BLOG_ADMIN_P
 
 Las portadas se generan en 1200×630 y 1080×1080. El pipeline nunca publica directamente una fuente nueva: primero pasa por `drafts` o `review`.
 
-## Rendimiento de Three.js
+## Rendimiento y accesibilidad
 
-- Pixel ratio limitado a 1.5 para reducir consumo de GPU.
-- Menos partículas en pantallas pequeñas.
-- La animación se pausa al cambiar de pestaña.
-- Modo FX OFF persistente en `localStorage`.
-- El contenido y la navegación funcionan sin WebGL.
+- Sin WebGL ni fondos animados: solo CSS y JavaScript mínimo.
+- Fuentes locales: IBM Plex Sans (woff2) y JetBrains Mono.
+- Modo claro/oscuro automático; sin botón de temas ni `localStorage`.
+- Navegación móvil con estado `aria-expanded` y cierre con Escape.
+- Foco visible, enlaces semánticos y respeto por `prefers-reduced-motion`.
 
 ## Validación
 
@@ -151,7 +149,7 @@ ruff check .
 ## GitHub Pages
 
 Esta modalidad genera HTML desde las plantillas Flask y publica la portada, los
-casos de estudio, la bitácora con búsqueda y filtros en el navegador, el RSS y la
+casos de estudio, las notas técnicas con búsqueda y filtros en el navegador, el RSS y la
 página 404. El panel editorial, Quarto, LM Studio y las APIs se ejecutan con Flask
 en tu equipo o servidor. Para subir un artículo, publica su Markdown en
 `content/blog/` y sube el commit junto con sus portadas o recursos generados.

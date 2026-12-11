@@ -28,19 +28,9 @@ def portfolio_data():
 @bp.get("/")
 def index():
     profile, projects = portfolio_data()
-    terminal_data = {
-        "profile": {key: profile.get(key, "") for key in ("name", "role", "headline", "email")},
-        "projects": [
-            {
-                "slug": project["slug"],
-                "category": project["category"],
-                "url": url_for("main.project_detail", slug=project["slug"]),
-            }
-            for project in projects
-        ],
-    }
+    posts = get_blog_posts(current_app.config["CONTENT_DIR"])[:3]
     return render_template(
-        "index.html", profile=profile, projects=projects, terminal_data=terminal_data
+        "index.html", profile=profile, projects=projects, posts=posts
     )
 
 

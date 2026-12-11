@@ -1,7 +1,7 @@
 {% extends "admin/layout.html" %}
 {% block admin_title %}Generar publicación{% endblock %}
 {% block admin_content %}
-<header class="admin-heading compact"><div><p class="command-label">$ blogctl create --interactive</p><h1>Generar publicación</h1><p>Elige Markdown para contenido directo o Quarto para notebooks, diagramas y código reproducible.</p></div></header>
+<header class="admin-heading compact"><div><p class="command-label">Nueva entrada</p><h1>Generar publicación</h1><p>Elige Markdown para contenido directo o Quarto para notebooks, diagramas y código reproducible.</p></div></header>
 <form method="post" enctype="multipart/form-data" class="generator-layout">
   <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
   <section class="generator-main">
