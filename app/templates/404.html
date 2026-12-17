@@ -1,10 +1,10 @@
 {% extends "base.html" %}
 {% block title %}404 · Página no encontrada{% endblock %}
 {% block body %}
-<main class="error-page section-shell">
-  <p class="command-label">404</p>
+<main class="page error-page">
+  <p class="kicker">404</p>
   <h1>Página no encontrada</h1>
   <p>La URL no existe o el contenido cambió de lugar.</p>
-  <a class="button primary" href="{{ url_for('main.index') }}">Volver al inicio</a>
+  <p><a class="text-link" href="{{ url_for('main.index') }}">Volver al inicio</a></p>
 </main>
 {% endblock %}

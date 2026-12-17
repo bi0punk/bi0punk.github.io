@@ -1,29 +1,33 @@
 {% extends "base.html" %}
-{% from "components/project_visual.html" import project_visual with context %}
 {% block description %}{{ project.summary }}{% endblock %}
 {% block title %}{{ project.name }} · {{ profile.name }}{% endblock %}
 {% block body %}
 {% include "partials/topbar.html" %}
-<main id="main-content" class="case-page section-shell">
-  <header class="case-hero">
-    <a class="back-link" href="{{ url_for('main.index') }}#projects">← Volver a trabajo</a>
-    <div class="case-meta">
-      <span>{{ project.category }}</span>
-      <span>{{ project.status }}</span>
-      {% if project.get('updated') %}<span>Actualizado {{ project.updated }}</span>{% endif %}
-    </div>
+<main id="main-content" class="page case-page">
+  <header class="case-header">
+    <a class="back-link" href="{{ url_for('main.index') }}#projects">← Trabajo</a>
+    <p class="case-kicker">{{ project.category }} · {{ project.status }}{% if project.get('updated') %} · Actualizado {{ project.updated }}{% endif %}</p>
     <h1>{{ project.name }}</h1>
-    <p>{{ project.summary }}</p>
-    <ul class="tech-list" aria-label="Tecnologías">
-      {% for tech in project.stack %}<li>{{ tech }}</li>{% endfor %}
-    </ul>
+    <p class="case-summary">{{ project.summary }}</p>
+    <p class="case-stack">{{ project.stack | join(' · ') }}</p>
     {% if readme %}
-    <p class="docs-link"><a class="text-link" href="#documentacion">Leer documentación completa ↓</a></p>
+    <p class="case-doc-link"><a class="text-link" href="#documentacion">Leer documentación completa ↓</a></p>
     {% endif %}
   </header>
 
-  <div class="case-visual">{{ project_visual(project) }}</div>
-  {% if project.get("metrics") %}<div class="case-metrics" aria-label="Métricas reportadas">{% for item in project.metrics %}<div class="case-metric"><strong>{{ item.value }}</strong><span>{{ item.label }}</span><small>Fuente: {{ item.source }}</small></div>{% endfor %}</div>{% endif %}
+  {% if project.get("metrics") %}
+  <section class="case-metrics" aria-label="Métricas reportadas">
+    <table class="metrics-table">
+      <thead><tr><th>Métrica</th><th>Valor</th><th>Fuente</th></tr></thead>
+      <tbody>
+        {% for item in project.metrics %}
+        <tr><td>{{ item.label }}</td><td>{{ item.value }}</td><td>Fuente: {{ item.source }}</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </section>
+  {% endif %}
+
   <div class="case-layout">
     <div class="case-main">
       <section><h2>Contexto</h2><p>{{ project.problem }}</p></section>
@@ -31,7 +35,7 @@
       <section>
         <h2>Arquitectura</h2>
         <ol class="architecture-flow">
-          {% for step in project.architecture %}<li><span>{{ loop.index }}</span>{{ step }}</li>{% endfor %}
+          {% for step in project.architecture %}<li>{{ step }}</li>{% endfor %}
         </ol>
       </section>
       <section>
@@ -43,42 +47,44 @@
     </div>
 
     <aside class="case-aside">
-      <div class="data-panel">
-        <p>Ficha del proyecto</p>
-        <dl>
-          <dt>Estado</dt><dd>{{ project.status }}</dd>
-          <dt>Área</dt><dd>{{ project.category }}</dd>
-          <dt>Métrica</dt><dd>{{ project.metric }}</dd>
-          {% if project.get('updated') %}<dt>Actualizado</dt><dd>{{ project.updated }}</dd>{% endif %}
-          <dt>Stack</dt><dd>{{ project.stack | join(', ') }}</dd>
-
-        </dl>
-      </div>
-      {% if readme %}
-      <a class="button primary full" href="#documentacion">Ir a documentación ↓</a>
-      {% endif %}
-      {% if project.get('repo_url') %}
-      <a class="button ghost full" href="{{ project.repo_url }}" target="_blank" rel="noopener noreferrer">Ver repositorio ↗</a>
-      {% endif %}
-      {% if project.get('demo_url') %}
-      <a class="button ghost full" href="{{ project.demo_url }}" target="_blank" rel="noopener noreferrer">Ver demo ↗</a>
-      {% endif %}
-      <a class="button ghost full" href="{{ url_for('main.index') }}#contact">Conversar sobre este proyecto</a>
+      <dl class="case-facts">
+        <dt>Estado</dt><dd>{{ project.status }}</dd>
+        <dt>Área</dt><dd>{{ project.category }}</dd>
+        <dt>Métrica</dt><dd>{{ project.metric }}</dd>
+        {% if project.get('updated') %}<dt>Actualizado</dt><dd>{{ project.updated }}</dd>{% endif %}
+        <dt>Stack</dt><dd>{{ project.stack | join(', ') }}</dd>
+      </dl>
+      <p class="case-actions">
+        {% if readme %}<a class="text-link" href="#documentacion">Documentación</a>{% endif %}
+        {% if project.get('repo_url') %}<a class="text-link" href="{{ project.repo_url }}" target="_blank" rel="noopener noreferrer">Repositorio</a>{% endif %}
+        {% if project.get('demo_url') %}<a class="text-link" href="{{ project.demo_url }}" target="_blank" rel="noopener noreferrer">Demo</a>{% endif %}
+        <a class="text-link" href="{{ url_for('main.index') }}#contact">Contacto</a>
+      </p>
     </aside>
   </div>
 
-  {% if project.get("gallery") %}<section class="content-section"><h2>Galería</h2>{% for item in project.gallery %}<figure><img src="{{ url_for('static', filename=item.src) }}" alt="{{ item.alt }}" loading="lazy"><figcaption>{{ item.alt }}</figcaption></figure>{% endfor %}</section>{% endif %}
+  {% if project.get("gallery") %}
+  <section class="section">
+    <h2>Galería</h2>
+    <div class="gallery-grid">
+      {% for item in project.gallery %}
+      <figure><img src="{{ url_for('static', filename=item.src) }}" alt="{{ item.alt }}" loading="lazy"><figcaption>{{ item.alt }}</figcaption></figure>
+      {% endfor %}
+    </div>
+  </section>
+  {% endif %}
+
   {% if readme %}
   <section id="documentacion" class="project-documentation">
-    <header class="section-heading">
-      <div><p class="command-label">Documentación</p><h2>README del proyecto</h2></div>
-      <p>Contenido integrado al portfolio para que no tengas que abrir el repositorio.</p>
+    <header class="section-head">
+      <h2>Documentación</h2>
+      <p>README del proyecto</p>
     </header>
     <div class="docs-layout">
       <aside class="docs-toc">
         <div class="toc-panel"><span>En esta documentación</span>{{ readme.toc }}</div>
         {% if project.get('readme_url') %}
-        <a class="text-link docs-source" href="{{ project.readme_url }}" target="_blank" rel="noopener noreferrer">Ver README original ↗</a>
+        <a class="text-link docs-source" href="{{ project.readme_url }}" target="_blank" rel="noopener noreferrer">Ver README original</a>
         {% endif %}
       </aside>
       <article class="article-body">{{ readme.body }}</article>
@@ -88,23 +94,20 @@
 
   {% if related_posts %}
   <section class="related-posts">
-    <p class="command-label">Notas relacionadas</p>
-    <h2>Sobre este proyecto</h2>
-    <div>
+    <h2>Notas relacionadas</h2>
+    <ul class="related-list">
       {% for item in related_posts %}
-      <a href="{{ url_for('main.blog_detail', slug=item.slug) }}">
-        <span>{{ item.category }} · {{ item.reading_time }} MIN</span>
-        <strong>{{ item.title }}</strong>
-        <i>Leer nota →</i>
-      </a>
+      <li>
+        <a href="{{ url_for('main.blog_detail', slug=item.slug) }}">
+          <time datetime="{{ item.published }}">{{ item.published.strftime('%Y-%m-%d') }}</time>
+          <span>{{ item.title }}</span>
+          <small>{{ item.category }} · {{ item.reading_time }} min</small>
+        </a>
+      </li>
       {% endfor %}
-    </div>
+    </ul>
   </section>
   {% endif %}
 </main>
-
-<footer>
-  <span>© <span id="year"></span> {{ profile.name }}</span>
-  <span><a href="{{ url_for('main.index') }}">Portfolio</a> · Flask</span>
-</footer>
+{% include "components/footer.html" %}
 {% endblock %}

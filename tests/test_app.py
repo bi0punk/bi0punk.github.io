@@ -14,14 +14,14 @@ def test_homepage_renders():
     assert b"Chile Sismos Analytics" in response.data
     assert b"Rain Intelligence" in response.data
     assert b'id="home"' in response.data
-    assert b"Ver casos de estudio" in response.data
+    assert b"Trabajo" in response.data
     assert b'data-filter="IA"' in response.data
     html = response.get_data(as_text=True)
     assert "network-canvas" not in html
     assert "terminal-form" not in html
     assert 'id="journal"' not in html
     assert "Abrir bitácora" not in html
-    assert "Qué resuelvo" in html
+    assert "Capacidades" in html
     assert "Pipelines de datos" in html
     assert "Despliegues automatizados" in html
     assert "causa raíz" in html

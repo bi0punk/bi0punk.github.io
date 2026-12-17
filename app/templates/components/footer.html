@@ -1,1 +1,8 @@
-<footer class="public-footer"><span>© {{ profile.name }} <span id="year"></span> · {{ profile.location }}</span><div><a href="{{ url_for('main.index') }}">Inicio</a><a href="{{ url_for('main.blog_feed') }}">RSS</a>{% if profile.links.github %}<a href="{{ profile.links.github }}" target="_blank" rel="noopener noreferrer">GitHub ↗</a>{% endif %}</div></footer>
+<footer class="site-footer">
+  <span>© <span id="year"></span> {{ profile.name }} · {{ profile.location }}</span>
+  <span class="footer-links">
+    <a href="{{ url_for('main.index') }}">Inicio</a>
+    <a href="{{ url_for('main.blog_feed') }}">RSS</a>
+    {% if profile.links.github %}<a href="{{ profile.links.github }}" target="_blank" rel="noopener noreferrer">GitHub</a>{% endif %}
+  </span>
+</footer>

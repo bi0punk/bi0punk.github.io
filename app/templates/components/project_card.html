@@ -1,16 +1,14 @@
-{% from 'components/project_visual.html' import project_visual with context %}
-{% macro project_card(project) -%}
-<article class="project-card showcase-card{% if project.get('featured') %} showcase-featured{% endif %}" data-tags="{{ project.tags | join(' ') }}">
-  <a class="showcase-media" href="{{ url_for('main.project_detail', slug=project.slug) }}" aria-label="Ver {{ project.name }}">{{ project_visual(project) }}</a>
-  <div class="showcase-body">
-    <div class="showcase-meta"><p class="project-category">{{ project.category }}</p><span>{{ project.get('maturity', project.status) }}</span></div>
+{% macro project_card(project, index=1) -%}
+<article class="project-row project-card" data-tags="{{ project.tags | join(' ') }}">
+  <span class="project-num" aria-hidden="true">{{ '%02d' % index }}</span>
+  <div class="project-main">
     <h3><a href="{{ url_for('main.project_detail', slug=project.slug) }}">{{ project.name }}</a></h3>
-    <p class="showcase-summary">{{ project.summary }}</p>
-    <ul class="tech-list" aria-label="Tecnologías">{% for tech in project.stack[:5] %}<li>{{ tech }}</li>{% endfor %}</ul>
-    <div class="card-footer">
-      <span>{{ project.metric }}</span>
-      <a href="{{ url_for('main.project_detail', slug=project.slug) }}">Leer caso <span aria-hidden="true">↗</span></a>
-    </div>
+    <p class="project-summary">{{ project.summary }}</p>
+    <p class="project-stack">{{ project.stack | join(' · ') }}</p>
+  </div>
+  <div class="project-aside">
+    <span class="project-category">{{ project.category }}</span>
+    <span class="project-status">{{ project.get('maturity', project.status) }}</span>
   </div>
 </article>
 {%- endmacro %}

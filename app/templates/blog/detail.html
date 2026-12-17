@@ -5,12 +5,12 @@
 {% block body %}
 {% include "partials/topbar.html" %}
 
-<main id="main-content" class="article-page section-shell">
+<main id="main-content" class="page article-page">
   <header class="article-header">
-    <a class="back-link" href="{{ url_for('main.blog_index') }}">← Volver a notas</a>
+    <a class="back-link" href="{{ url_for('main.blog_index') }}">← Notas</a>
     <div class="post-meta">
+      <time datetime="{{ post.published }}">{{ post.published.strftime('%Y-%m-%d') }}</time>
       <span>{{ post.category }}</span>
-      <time datetime="{{ post.published }}">{{ post.published.strftime('%d.%m.%Y') }}</time>
       {% if post.get('updated') %}<span>Actualizado {{ post.updated }}</span>{% endif %}
       <span>{{ post.reading_time }} min de lectura</span>
       <span>{{ post.level }}</span>
@@ -20,7 +20,7 @@
     <ul class="tag-list">{% for tag in post.tags %}<li>#{{ tag }}</li>{% endfor %}</ul>
   </header>
 
-  {% if cover %}<img class="article-cover" src="{{ url_for('static', filename=cover) }}" width="1200" height="630" alt="Portada de {{ post.title }}">{% endif %}
+  {% if cover %}<figure class="article-cover"><img src="{{ url_for('static', filename=cover) }}" width="1200" height="630" alt="Portada de {{ post.title }}"></figure>{% endif %}
   <div class="article-layout">
     <aside class="article-toc">
       <div class="toc-panel"><span>En esta nota</span>{{ post.toc }}</div>
@@ -30,37 +30,35 @@
 
   {% if project %}
   <section class="related-posts">
-    <p class="command-label">Proyecto relacionado</p>
-    <h2>{{ project.name }}</h2>
-    <div>
-      <a href="{{ url_for('main.project_detail', slug=project.slug) }}">
-        <span>{{ project.category }} · {{ project.status }}</span>
-        <strong>{{ project.summary }}</strong>
-        <i>Ver caso →</i>
-      </a>
-    </div>
+    <h2>Proyecto relacionado</h2>
+    <ul class="related-list">
+      <li>
+        <a href="{{ url_for('main.project_detail', slug=project.slug) }}">
+          <span>{{ project.name }}</span>
+          <small>{{ project.category }} · {{ project.status }}</small>
+        </a>
+      </li>
+    </ul>
   </section>
   {% endif %}
 
   {% if related %}
   <section class="related-posts">
-    <p class="command-label">Seguir leyendo</p>
-    <h2>Otras notas</h2>
-    <div>
+    <h2>Seguir leyendo</h2>
+    <ul class="related-list">
       {% for item in related %}
-      <a href="{{ url_for('main.blog_detail', slug=item.slug) }}">
-        <span>{{ item.category }} · {{ item.reading_time }} min</span>
-        <strong>{{ item.title }}</strong>
-        <i>Leer nota →</i>
-      </a>
+      <li>
+        <a href="{{ url_for('main.blog_detail', slug=item.slug) }}">
+          <time datetime="{{ item.published }}">{{ item.published.strftime('%Y-%m-%d') }}</time>
+          <span>{{ item.title }}</span>
+          <small>{{ item.category }} · {{ item.reading_time }} min</small>
+        </a>
+      </li>
       {% endfor %}
-    </div>
+    </ul>
   </section>
   {% endif %}
 </main>
 
-<footer>
-  <span>© <span id="year"></span> {{ profile.name }}</span>
-  <span><a href="{{ url_for('main.blog_index') }}">Notas técnicas</a> · <a href="{{ url_for('main.blog_feed') }}">RSS</a></span>
-</footer>
+{% include "components/footer.html" %}
 {% endblock %}

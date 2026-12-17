@@ -202,7 +202,7 @@ def projects_api():
 
 @bp.get("/health")
 def health():
-    return jsonify(status="ok", service="portfolio", version="4.0.0")
+    return jsonify(status="ok", service="portfolio", version="4.1.0")
 
 
 @bp.app_errorhandler(404)

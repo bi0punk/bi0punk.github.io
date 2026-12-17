@@ -1,3 +1,18 @@
+# 4.1.0 — Rediseño editorial
+
+- Nuevo sistema visual de papel: fondo cálido, tinta casi negra y acento terracota.
+- Tema claro por defecto con selector persistente claro/oscuro.
+- Plantillas públicas reescritas: inicio tipo índice, caso de estudio en prosa,
+  notas como lista fechada y capacidades sin tarjetas.
+- Se eliminan tarjetas, sombras, etiquetas decorativas, diagramas visuales y
+  métricas gigantes.
+- Portadas de notas regeneradas con diseño tipográfico minimalista.
+- Pruebas y documentación actualizadas; exportación estática y rutas sin cambios.
+
+## Verificación
+
+Pytest y Ruff ejecutados, exportación estática validada.
+
 # 4.0.0 — Visual Redesign
 
 - Portada editorial técnica, con proyecto destacado, métricas verificables y galería.

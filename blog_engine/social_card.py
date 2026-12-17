@@ -1,74 +1,134 @@
 from __future__ import annotations
 
-import textwrap
 from pathlib import Path
 
 from PIL import Image, ImageDraw, ImageFont
 
-PALETTES = {
-    "ia": (180, 108, 255),
-    "devops": (91, 255, 178),
-    "seguridad": (255, 92, 116),
-    "datos": (85, 223, 255),
-    "iot": (255, 190, 85),
-    "python": (85, 223, 255),
-}
-
+PAPER = (250, 248, 244)
+INK = (28, 26, 23)
+MUTED = (110, 103, 93)
+LINE = (214, 207, 194)
+ACCENT = (180, 69, 31)
 
 _FONTS_DIR = Path(__file__).resolve().parent.parent / "app" / "static" / "fonts"
 
+_SERIF = (
+    "/usr/share/fonts/truetype/liberation/LiberationSerif-Regular.ttf",
+    "/usr/share/fonts/truetype/liberation2/LiberationSerif-Regular.ttf",
+    "/usr/share/fonts/truetype/dejavu/DejaVuSerif.ttf",
+    "/usr/share/fonts/truetype/freefont/FreeSerif.ttf",
+)
+_SANS = (
+    "/usr/share/fonts/truetype/liberation/LiberationSans-Regular.ttf",
+    "/usr/share/fonts/truetype/liberation2/LiberationSans-Regular.ttf",
+    "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf",
+    str(_FONTS_DIR / "jbm-regular.ttf"),
+    "/usr/share/fonts/truetype/dejavu/DejaVuSansMono.ttf",
+)
 
-def _font(size: int, bold: bool = False):
-    suffix = "-semibold.ttf" if bold else "-regular.ttf"
-    dejavu = "/usr/share/fonts/truetype/dejavu"
-    for candidate in (
-        _FONTS_DIR / f"jbm{suffix}",
-        Path(dejavu) / ("DejaVuSansMono-Bold.ttf" if bold else "DejaVuSansMono.ttf"),
-    ):
-        if candidate.exists():
-            return ImageFont.truetype(str(candidate), size=size)
+
+def _font(candidates: tuple[str, ...], size: int):
+    for candidate in candidates:
+        path = Path(candidate)
+        if path.exists():
+            return ImageFont.truetype(str(path), size=size)
     return ImageFont.load_default(size=size)
 
 
-def _accent_for(category: str) -> tuple[int, int, int]:
-    category = category.lower()
-    return next((color for key, color in PALETTES.items() if key in category), (91, 255, 178))
+def _serif(size: int):
+    return _font(_SERIF, size)
+
+
+def _sans(size: int):
+    return _font(_SANS, size)
+
+
+def _wrap(draw: ImageDraw.ImageDraw, text: str, font, max_width: float) -> list[str]:
+    lines: list[str] = []
+    current = ""
+    for word in text.split():
+        candidate = f"{current} {word}".strip()
+        if not current or draw.textlength(candidate, font=font) <= max_width:
+            current = candidate
+        else:
+            lines.append(current)
+            current = word
+    if current:
+        lines.append(current)
+    return lines
+
+
+def _fit_title(
+    draw: ImageDraw.ImageDraw,
+    title: str,
+    max_width: float,
+    max_lines: int,
+    start: int,
+    minimum: int,
+) -> tuple[object, list[str], int]:
+    size = start
+    while size > minimum:
+        font = _serif(size)
+        lines = _wrap(draw, title, font, max_width)
+        if len(lines) <= max_lines:
+            return font, lines, size
+        size -= 2
+    font = _serif(minimum)
+    lines = _wrap(draw, title, font, max_width)[:max_lines]
+    if len(lines) == max_lines:
+        lines[-1] = lines[-1].rstrip(".,;:") + "…"
+    return font, lines, minimum
 
 
 def _render(metadata: dict, size: tuple[int, int], output: Path) -> None:
     width, height = size
-    accent = _accent_for(str(metadata.get("category", "")))
-    image = Image.new("RGB", size, (4, 9, 11))
+    landscape = width >= height
+    image = Image.new("RGB", size, PAPER)
     draw = ImageDraw.Draw(image)
-    step = max(40, width // 24)
-    grid_color = tuple(max(8, channel // 12) for channel in accent)
-    for x in range(0, width, step):
-        draw.line((x, 0, x, height), fill=grid_color, width=1)
-    for y in range(0, height, step):
-        draw.line((0, y, width, y), fill=grid_color, width=1)
 
-    margin = int(width * 0.065)
-    draw.rectangle((margin, margin, width - margin, height - margin), outline=accent, width=2)
-    label_font = _font(max(18, width // 55), bold=True)
-    title_font = _font(max(38, width // 22), bold=True)
-    small_font = _font(max(16, width // 65))
-    post_type = str(metadata.get("type", "TUTORIAL")).upper()
-    category = str(metadata.get("category", "ENGINEERING")).upper()
-    label = f"{post_type} / {category}"
-    draw.text((margin + 35, margin + 30), label, font=label_font, fill=accent)
+    margin = int(width * (0.07 if landscape else 0.078))
+    content_width = width - 2 * margin
 
-    max_chars = 30 if width > height else 22
-    title_lines = textwrap.wrap(str(metadata.get("title", "Guía técnica")), width=max_chars)[:4]
-    y = margin + int(height * 0.22)
-    for line in title_lines:
-        draw.text((margin + 35, y), line, font=title_font, fill=(222, 242, 235))
-        y += int(title_font.size * 1.22)
+    label_font = _sans(max(15, width // 70))
+    top = int(height * 0.08) if landscape else int(height * 0.072)
+    post_type = str(metadata.get("type", "tutorial")).replace("_", " ").upper()
+    category = str(metadata.get("category", "Notas técnicas")).upper()
+    draw.text((margin, top), f"{post_type} · {category}", font=label_font, fill=ACCENT)
 
-    tags = "  ".join(f"#{tag}" for tag in metadata.get("tags", [])[:5])
-    draw.text((margin + 35, height - margin - 78), tags, font=small_font, fill=(130, 160, 151))
-    draw.text(
-        (width - margin - 240, height - margin - 42), "enrique.dev >_", font=small_font, fill=accent
+    brand = "ENRIQUE SUÁREZ"
+    brand_width = draw.textlength(brand, font=label_font)
+    draw.text((width - margin - brand_width, top), brand, font=label_font, fill=MUTED)
+
+    rule_y = top + int(label_font.size * 1.9)
+    draw.line((margin, rule_y, width - margin, rule_y), fill=LINE, width=1)
+
+    title = str(metadata.get("title", "Guía técnica"))
+    start_size = int(width / 16) if landscape else int(width / 11.5)
+    minimum_size = max(34, start_size // 2)
+    max_lines = 4 if landscape else 5
+    font, lines, used_size = _fit_title(
+        draw, title, content_width, max_lines, start_size, minimum_size
     )
+    line_height = int(used_size * 1.24)
+    block_height = line_height * len(lines)
+
+    footer_font = _sans(max(14, width // 75))
+    footer_rule_y = height - margin - int(footer_font.size * 2.2)
+    available_top = rule_y + int(height * 0.06)
+    available_bottom = footer_rule_y - int(height * 0.05)
+    y = available_top + max(0, (available_bottom - available_top - block_height) // 2)
+    for line in lines:
+        draw.text((margin, y), line, font=font, fill=INK)
+        y += line_height
+
+    draw.line((margin, footer_rule_y, width - margin, footer_rule_y), fill=LINE, width=1)
+    footer_y = footer_rule_y + int(footer_font.size * 0.9)
+    tags = " · ".join(str(tag) for tag in metadata.get("tags", [])[:5])
+    draw.text((margin, footer_y), tags, font=footer_font, fill=MUTED)
+    site = "bi0punk.github.io"
+    site_width = draw.textlength(site, font=footer_font)
+    draw.text((width - margin - site_width, footer_y), site, font=footer_font, fill=MUTED)
+
     output.parent.mkdir(parents=True, exist_ok=True)
     image.save(output, format="PNG", optimize=True)
 

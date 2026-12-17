@@ -3,68 +3,77 @@
 {% from 'components/note_card.html' import note_card with context %}
 {% block body %}
 {% include "partials/topbar.html" %}
-<main id="main-content" class="portfolio-home">
-  <section id="home" class="home-hero section-shell">
-    <div class="hero-copy">
-      <p class="eyebrow"><span class="status-dot"></span>{{ profile.availability }}</p>
-      <p class="hero-name">{{ profile.name }}</p>
-      <h1>{{ profile.get('hero_title', 'Ingeniería para sistemas confiables.') }}</h1>
-      <p class="hero-lead">{{ profile.headline }}</p>
-      <div class="hero-actions">
-        <a class="button primary" href="#projects">Ver casos de estudio <span aria-hidden="true">↗</span></a>
-        {% if profile.get('cv_path') %}<a class="button ghost" href="{{ url_for('static', filename=profile.cv_path) }}" download>Descargar CV</a>{% else %}<a class="button ghost" href="{{ profile.links.github }}" target="_blank" rel="noopener noreferrer">GitHub ↗</a>{% endif %}
+<main id="main-content" class="page">
+  <section id="home" class="intro">
+    <p class="intro-meta">{{ profile.role }} · {{ profile.location }}</p>
+    <h1>{{ profile.get('hero_title', 'Ingeniería para sistemas confiables.') }}</h1>
+    <p class="intro-lead">{{ profile.headline }}</p>
+    <p class="intro-status">{{ profile.availability }}</p>
+    <p class="intro-links">
+      {% if profile.email %}<a class="text-link" href="mailto:{{ profile.email }}">Correo</a>{% endif %}
+      {% if profile.links.github %}<a class="text-link" href="{{ profile.links.github }}" target="_blank" rel="noopener noreferrer">GitHub</a>{% endif %}
+      <a class="text-link" href="{{ url_for('main.blog_feed') }}">RSS</a>
+    </p>
+  </section>
+
+  <section id="projects" class="section">
+    <header class="section-head">
+      <h2>Trabajo</h2>
+      <p>Casos de estudio con decisiones y resultados verificables.</p>
+    </header>
+    <div class="filter-row">
+      <div class="project-filters" role="group" aria-label="Filtrar proyectos">
+        <button class="filter active" data-filter="all" aria-pressed="true" type="button">Todos</button>
+        {% for tag in ['Python','IA','DevOps','Datos'] %}<button class="filter" data-filter="{{ tag }}" aria-pressed="false" type="button">{{ tag }}</button>{% endfor %}
       </div>
-      <div class="hero-location">{{ profile.location }} <span>·</span> {{ profile.role }}</div>
+      <span id="project-count" role="status">{{ projects | length }} proyectos</span>
     </div>
-    <div class="engineering-panel">
-      <div class="panel-heading"><span>Áreas de ingeniería</span><span class="panel-mark" aria-hidden="true">ES /</span></div>
-      {% for domain in profile.get('domains', []) %}
-      <a class="domain-row" href="{{ url_for('main.index') }}#skills"><span class="domain-icon" aria-hidden="true">{{ domain.symbol }}</span><span><strong>{{ domain.name }}</strong><small>{{ domain.description }}</small></span><span aria-hidden="true">↘</span></a>
-      {% endfor %}
-      <div class="panel-foot">Diseñar · automatizar · operar · mejorar</div>
-    </div>
-  </section>
-  <section class="evidence-strip section-shell" aria-label="Resultados destacados">
-    {% for project in projects if project.get('visual') %}
-    <a href="{{ url_for('main.project_detail', slug=project.slug) }}"><strong>{{ project.visual.value }}</strong><span>{{ project.visual.unit }} <small>· {{ project.name }}</small></span></a>
-    {% endfor %}
-  </section>
-  <section id="projects" class="content-section section-shell">
-    <header class="section-heading"><div><p class="command-label">Trabajo seleccionado</p><h2>Casos de estudio</h2></div><p>Soluciones reales, decisiones técnicas y resultados verificables.</p></header>
-    <div class="filter-toolbar"><div class="project-filters" role="group" aria-label="Filtrar proyectos">
-      <button class="filter active" data-filter="all" aria-pressed="true" type="button">TODOS</button>
-      {% for tag in ['Python','IA','DevOps','Datos'] %}<button class="filter" data-filter="{{ tag }}" aria-pressed="false" type="button">{{ tag | upper }}</button>{% endfor %}
-    </div><span id="project-count" role="status">{{ projects | length }} proyectos</span></div>
-    <div class="project-grid showcase-grid">
-      {% for project in projects %}{{ project_card(project) }}{% endfor %}
-    </div>
+    <ol class="project-index">
+      {% for project in projects %}{{ project_card(project, loop.index) }}{% endfor %}
+    </ol>
     <p id="project-empty" hidden>No hay proyectos para este filtro.</p>
   </section>
-  <section id="skills" class="content-section section-shell expertise">
-    <header class="section-heading"><div><p class="command-label">Capacidades</p><h2>Qué resuelvo</h2></div><p>Herramientas y prácticas que conectan el desarrollo con la operación.</p></header>
-    <div class="expertise-grid">
+
+  <section id="notes" class="section">
+    <header class="section-head">
+      <h2>Notas</h2>
+      <p>Artículos y runbooks sobre operación, datos e IA aplicada.</p>
+    </header>
+    <ol class="note-list">{% for post in posts %}{{ note_card(post) }}{% endfor %}</ol>
+    <p class="section-more"><a class="text-link" href="{{ url_for('main.blog_index') }}">Todas las notas</a></p>
+  </section>
+
+  <section id="skills" class="section">
+    <header class="section-head">
+      <h2>Capacidades</h2>
+      <p>Qué resuelvo y con qué herramientas.</p>
+    </header>
+    <div class="skills-list">
       {% for capability in profile.capabilities %}
-      <article class="expertise-item">
-        <div class="expertise-area">{{ capability.area }}</div>
-        <h3>{{ capability.name }}</h3><p>{{ capability.summary }}</p>
-        <ul class="tech-list" aria-label="Tecnologías">{% for tech in capability.stack %}<li>{{ tech }}</li>{% endfor %}</ul>
-        <details><summary>Ver entregables</summary><ul class="capability-list">{% for item in capability.deliverables %}<li>{{ item }}</li>{% endfor %}</ul></details>
+      <article class="skill-row">
+        <div class="skill-head">
+          <span class="skill-area">{{ capability.area }}</span>
+          <h3>{{ capability.name }}</h3>
+        </div>
+        <div class="skill-body">
+          <p>{{ capability.summary }}</p>
+          <p class="skill-stack">{{ capability.stack | join(' · ') }}</p>
+          <details><summary>Entregables</summary><ul>{% for item in capability.deliverables %}<li>{{ item }}</li>{% endfor %}</ul></details>
+        </div>
       </article>
       {% endfor %}
     </div>
   </section>
-  <section id="notes" class="content-section section-shell">
-    <header class="section-heading"><div><p class="command-label">Notas técnicas</p><h2>Últimos artículos</h2></div><a class="text-link" href="{{ url_for('main.blog_index') }}">Ver todas las notas ↗</a></header>
-    <div class="notes-grid">{% for post in posts %}{{ note_card(post) }}{% endfor %}</div>
-  </section>
-  <section id="contact" class="contact-section section-shell">
-    <div><p class="command-label">Contacto</p><h2>Construyamos sistemas que funcionen.</h2><p>{{ profile.availability }} en software, infraestructura, datos e IA aplicada.</p></div>
-    <div class="contact-actions">
-      {% if profile.email %}<a class="button primary" href="mailto:{{ profile.email }}">{{ profile.email }}</a>{% endif %}
-      {% if profile.links.linkedin %}<a class="button primary" href="{{ profile.links.linkedin }}" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>{% endif %}
-      {% if profile.links.github %}<a class="button ghost" href="{{ profile.links.github }}" target="_blank" rel="noopener noreferrer">GitHub ↗</a>{% endif %}
-      {% if profile.get('cv_path') %}<a class="button ghost" href="{{ url_for('static', filename=profile.cv_path) }}" download>Descargar CV</a>{% endif %}
-    </div>
+
+  <section id="contact" class="section section-contact">
+    <h2>Contacto</h2>
+    <p>{{ profile.availability }}. Escríbeme por GitHub o correo.</p>
+    <p class="contact-links">
+      {% if profile.email %}<a class="text-link" href="mailto:{{ profile.email }}">{{ profile.email }}</a>{% endif %}
+      {% if profile.links.linkedin %}<a class="text-link" href="{{ profile.links.linkedin }}" target="_blank" rel="noopener noreferrer">LinkedIn</a>{% endif %}
+      {% if profile.links.github %}<a class="text-link" href="{{ profile.links.github }}" target="_blank" rel="noopener noreferrer">GitHub</a>{% endif %}
+      {% if profile.get('cv_path') %}<a class="text-link" href="{{ url_for('static', filename=profile.cv_path) }}" download>Descargar CV</a>{% endif %}
+    </p>
   </section>
 </main>
 {% include "components/footer.html" %}

@@ -1,8 +1,8 @@
-# Portfolio Flask v4.0.0
+# Portfolio Flask v4.1.0
 
-Portafolio técnico-corporativo con Flask, selector de tema claro/oscuro y un laboratorio editorial híbrido Markdown + Quarto.
+Portafolio editorial minimalista con Flask, selector de tema claro/oscuro y un laboratorio editorial híbrido Markdown + Quarto.
 
-La interfaz v4.0 prioriza jerarquía visual y evidencia: tipografía IBM Plex Sans + JetBrains Mono, proyectos visuales, métricas destacadas, navegación simple y contenido verificable. Sin fondos 3D, terminal falsa ni efectos de neón.
+La interfaz v4.1 es sobria y tipográfica: papel cálido, tinta casi negra, un único acento terracota, titulares en serif y cuerpo IBM Plex Sans. Inicio en formato índice (trabajo, notas y capacidades), sin tarjetas, sombras, diagramas falsos, fondos 3D ni efectos de neón.
 
 ## Diagrama de funcionamiento
 
@@ -185,11 +185,16 @@ quieres simular un sitio publicado en la raíz.
 
 El contenedor ejecuta Gunicorn como usuario sin privilegios, con filesystem de solo lectura y health check. En un servidor público se recomienda ubicar Nginx o Caddy delante del puerto 8000 para TLS, compresión y caché de assets.
 
-## Rediseño 4.0.0
+## Rediseño 4.1.0
 
-La portada usa un sistema visual técnico de contraste alto, tema oscuro inicial
-y selector persistente de tema claro/oscuro. Las métricas y los diagramas son
-resúmenes del contenido reportado, no capturas simuladas ni telemetría en tiempo real.
+La portada usa un sistema editorial de papel: tema claro inicial y selector
+persistente de tema claro/oscuro. El trabajo se presenta como índice numerado,
+las notas como lista con fecha y las capacidades como fichas de texto con
+entregables desplegables. Las métricas de cada caso se muestran en una tabla
+discreta con su fuente reportada.
+
+Las portadas de las notas se generan con un diseño tipográfico sobrio (papel,
+regla fina, título serif) desde `blog_engine/social_card.py`.
 
 ### Personalizar recursos
 

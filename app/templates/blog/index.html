@@ -6,17 +6,12 @@
 {% set static_export = config.get("STATIC_EXPORT", false) %}
 {% include "partials/topbar.html" %}
 
-<main id="main-content" class="blog-page section-shell">
-  <header class="blog-hero">
-    <div>
-      <p class="command-label">Notas técnicas</p>
-      <h1>Artículos y runbooks</h1>
-    </div>
-    <div class="blog-manifesto">
-      <span>{{ posts | length }} entradas · RSS activo</span>
-      <p>Decisiones, implementaciones y aprendizajes de operación explicados desde el problema hasta la validación.</p>
-      <a class="text-link" href="{{ url_for('main.blog_feed') }}">Suscripción RSS →</a>
-    </div>
+<main id="main-content" class="page blog-page">
+  <header class="blog-header">
+    <p class="kicker">Notas técnicas</p>
+    <h1>Artículos y runbooks</h1>
+    <p class="blog-lead">Decisiones, implementaciones y aprendizajes de operación explicados desde el problema hasta la validación.</p>
+    <p class="blog-rss"><a class="text-link" href="{{ url_for('main.blog_feed') }}">Suscripción RSS</a> · {{ posts | length }} entradas</p>
   </header>
 
   <form class="blog-toolbar" method="get" action="{{ url_for('main.blog_index') }}"{% if static_export %} data-static-blog{% endif %}>
@@ -31,7 +26,7 @@
         {% for category in categories %}<option value="{{ category }}" {% if category == selected_category %}selected{% endif %}>{{ category }}</option>{% endfor %}
       </select>
     </label>
-    <button class="button primary" type="submit">Filtrar</button>
+    <button class="button" type="submit">Filtrar</button>
     {% if query or selected_category or static_export %}<a class="reset-link"{% if static_export %} hidden{% endif %} href="{{ url_for('main.blog_index') }}">Limpiar</a>{% endif %}
   </form>
 
@@ -43,41 +38,36 @@
       {% if post.get("cover") %}<a class="post-cover-thumb" href="{{ url_for('main.blog_detail', slug=post.slug) }}" aria-label="Leer {{ post.title }}"><img src="{{ url_for('static', filename=post.cover) }}" width="1200" height="630" loading="lazy" alt=""></a>{% endif %}
       <div class="post-content">
         <div class="post-meta">
+          <time datetime="{{ post.published }}">{{ post.published.strftime('%Y-%m-%d') }}</time>
           <span>{{ post.category }}</span>
-          <time datetime="{{ post.published }}">{{ post.published.strftime('%d.%m.%Y') }}</time>
           <span>{{ post.reading_time }} min</span>
-          <span>{{ post.level }}</span>
         </div>
         <h2><a href="{{ url_for('main.blog_detail', slug=post.slug) }}">{{ post.title }}</a></h2>
         <p>{{ post.summary }}</p>
         <ul class="tag-list">{% for tag in post.tags %}<li>#{{ tag }}</li>{% endfor %}</ul>
       </div>
-      <a class="post-arrow" href="{{ url_for('main.blog_detail', slug=post.slug) }}" aria-label="Leer {{ post.title }}">Leer →</a>
     </article>
     {% endfor %}
   </section>
   {% endif %}
   {% if static_export or not posts %}
-  <section class="empty-state"{% if static_export and posts %} hidden{% endif %}><span>Sin resultados</span><h2>No encontré notas con esos filtros.</h2><a class="button ghost" href="{{ url_for('main.blog_index') }}">Volver a todas las notas</a></section>
+  <section class="empty-state"{% if static_export and posts %} hidden{% endif %}><span>Sin resultados</span><h2>No encontré notas con esos filtros.</h2><a class="text-link" href="{{ url_for('main.blog_index') }}">Volver a todas las notas</a></section>
   {% endif %}
 
   {% if projects %}
-  <section class="content-section" aria-label="Proyectos">
-    <header class="section-heading">
-      <div><p class="command-label">Proyectos</p><h2>Casos con código y resultados</h2></div>
-      <p>Arquitectura, decisiones y métricas verificables.</p>
+  <section class="section" aria-label="Proyectos">
+    <header class="section-head">
+      <h2>Proyectos</h2>
+      <p>Casos con código y resultados.</p>
     </header>
-    <div class="project-grid showcase-grid">
-      {% for project in projects %}{{ project_card(project) }}{% endfor %}
-    </div>
+    <ol class="project-index">
+      {% for project in projects %}{{ project_card(project, loop.index) }}{% endfor %}
+    </ol>
   </section>
   {% endif %}
 </main>
 
-<footer>
-  <span>© <span id="year"></span> {{ profile.name }}</span>
-  <span>{{ posts | length }} notas · <a href="{{ url_for('main.blog_feed') }}">RSS</a></span>
-</footer>
+{% include "components/footer.html" %}
 
 {% if static_export %}<script src="{{ url_for('static', filename='js/blog-search.js') }}" defer></script>{% endif %}
 {% endblock %}
