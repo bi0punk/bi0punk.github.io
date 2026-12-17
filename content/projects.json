@@ -1,12 +1,40 @@
 [
   {
-    "slug": "rain-intelligence", "name": "Rain Intelligence", "category": "IA aplicada · Meteorología", "status": "v4.0.0", "tags": ["Python", "IA", "Datos", "DevOps"],
+    "slug": "rain-intelligence",
+    "name": "Rain Intelligence",
+    "category": "IA aplicada · Meteorología",
+    "status": "v4.0.0",
+    "tags": [
+      "Python",
+      "IA",
+      "Datos",
+      "DevOps"
+    ],
     "summary": "Plataforma de pronóstico y nowcast de lluvia para Vallenar con horizontes de 1 a 72 horas, estación local, verificación continua y ensemble ML.",
-    "stack": ["Python", "Flask", "SQLite", "scikit-learn", "Open-Meteo", "NASA POWER", "Docker"], "metric": "1h · 3h · 6h · 24h · 72h",
+    "stack": [
+      "Python",
+      "Flask",
+      "SQLite",
+      "scikit-learn",
+      "Open-Meteo",
+      "NASA POWER",
+      "Docker"
+    ],
+    "metric": "1h · 3h · 6h · 24h · 72h",
     "problem": "La lluvia en Atacama es esporádica y de alto impacto. Los pronósticos genéricos no incorporan la estación local ni verifican el error contra la observación real.",
     "solution": "Plataforma que fusiona modelos ML, reglas físicas, pronóstico externo y estación local. Cada pronóstico se verifica contra la observación y se expone en dashboard, API, monitor y alertas con fallback determinístico.",
-    "architecture": ["Ingesta de estación local + Open-Meteo + NASA POWER", "Features y modelos 1/3/6/24/72 h con calibración", "Ensemble ML + reglas físicas + fallback explicado", "Dashboard, API, monitor y verificación continua"],
-    "results": ["v4.0.0 en operación privada", "Cinco horizontes con verificación contra estación", "Monitor JSON y scheduler para cron/systemd", "Docker no-root/read-only con healthchecks"],
+    "architecture": [
+      "Ingesta de estación local + Open-Meteo + NASA POWER",
+      "Features y modelos 1/3/6/24/72 h con calibración",
+      "Ensemble ML + reglas físicas + fallback explicado",
+      "Dashboard, API, monitor y verificación continua"
+    ],
+    "results": [
+      "v4.0.0 en operación privada",
+      "Cinco horizontes con verificación contra estación",
+      "Monitor JSON y scheduler para cron/systemd",
+      "Docker no-root/read-only con healthchecks"
+    ],
     "updated": "2026-11-25",
     "repo_url": "",
     "demo_url": "",
@@ -18,21 +46,82 @@
       "Monitor JSON, scheduler y Docker endurecido"
     ],
     "metrics": [
-      {"label": "Versión", "value": "4.0.0", "source": "README"},
-      {"label": "Horizontes", "value": "5", "source": "README"},
-      {"label": "Estación", "value": "60 s", "source": "README"},
-      {"label": "Pronóstico", "value": "20 min", "source": "README"}
+      {
+        "label": "Versión",
+        "value": "4.0.0",
+        "source": "README"
+      },
+      {
+        "label": "Horizontes",
+        "value": "5",
+        "source": "README"
+      },
+      {
+        "label": "Estación",
+        "value": "60 s",
+        "source": "README"
+      },
+      {
+        "label": "Pronóstico",
+        "value": "20 min",
+        "source": "README"
+      }
     ],
-    "related_posts": ["rain-intelligence-nowcast"]
+    "related_posts": [
+      "rain-intelligence-nowcast"
+    ],
+    "featured": false,
+    "maturity": "Operación privada",
+    "visual": {
+      "tone": "blue",
+      "label": "Machine learning",
+      "value": "1–72 h",
+      "unit": "horizonte de pronóstico",
+      "flow": [
+        "Estación / APIs",
+        "Ensemble ML",
+        "Dashboard"
+      ],
+      "caption": "5 horizontes de pronóstico"
+    },
+    "cover": null,
+    "gallery": []
   },
   {
-    "slug": "chile-sismos", "name": "Chile Sismos Analytics", "category": "ETL · Datos · ML", "status": "FASE 1", "tags": ["Python", "Datos", "DevOps"],
+    "slug": "chile-sismos",
+    "name": "Chile Sismos Analytics",
+    "category": "ETL · Datos · ML",
+    "status": "FASE 1",
+    "tags": [
+      "Python",
+      "Datos",
+      "DevOps"
+    ],
     "summary": "Pipeline unificado de sismos y clima con 171.340 eventos primarios y una plataforma web FastAPI para explorar, mapear y analizar la actividad sísmica chilena.",
-    "stack": ["Python", "FastAPI", "SQLite", "Pandas", "scikit-learn", "XGBoost", "Leaflet"], "metric": "171.340 sismos primarios",
+    "stack": [
+      "Python",
+      "FastAPI",
+      "SQLite",
+      "Pandas",
+      "scikit-learn",
+      "XGBoost",
+      "Leaflet"
+    ],
+    "metric": "171.340 sismos primarios",
     "problem": "Los eventos sísmicos aislados no permiten comparar fuentes, detectar duplicados ni cruzar la actividad con variables meteorológicas y tectónicas de forma reproducible.",
     "solution": "Master sísmico saneado con procedencia CSN/USGS, collector unificado CSN + DMC + ERA5 cada cinco minutos, bundles de clima y una plataforma web de solo lectura con dashboard, mapa, ranking, explorador, tectónica y modelos experimentales.",
-    "architecture": ["Ingesta CSN/USGS y normalización UTC", "Deduplicación y master SQLite con verificación de integridad", "Collector unificado y bundles sismo + clima", "API y vistas FastAPI: dashboard, mapa, ranking, tectónica y ML"],
-    "results": ["171.547 eventos totales y 171.340 primarios", "Cobertura 1904–2026 con fuentes CSN y USGS", "Verificación de integridad PASS y ciclos de recolección OK", "Capa climática preparada; DMC/ERA5 pendiente de credenciales"],
+    "architecture": [
+      "Ingesta CSN/USGS y normalización UTC",
+      "Deduplicación y master SQLite con verificación de integridad",
+      "Collector unificado y bundles sismo + clima",
+      "API y vistas FastAPI: dashboard, mapa, ranking, tectónica y ML"
+    ],
+    "results": [
+      "171.547 eventos totales y 171.340 primarios",
+      "Cobertura 1904–2026 con fuentes CSN y USGS",
+      "Verificación de integridad PASS y ciclos de recolección OK",
+      "Capa climática preparada; DMC/ERA5 pendiente de credenciales"
+    ],
     "updated": "2026-08-24",
     "repo_url": "",
     "demo_url": "",
@@ -44,21 +133,81 @@
       "Collector unificado e idempotente cada 5 minutos"
     ],
     "metrics": [
-      {"label": "Eventos totales", "value": "171.547", "source": "SQLite master"},
-      {"label": "Eventos primarios", "value": "171.340", "source": "SQLite master"},
-      {"label": "Cobertura", "value": "1904–2026", "source": "SQLite master"},
-      {"label": "Clima completo", "value": "0", "source": "earthquake_data_bundle"}
+      {
+        "label": "Eventos totales",
+        "value": "171.547",
+        "source": "SQLite master"
+      },
+      {
+        "label": "Eventos primarios",
+        "value": "171.340",
+        "source": "SQLite master"
+      },
+      {
+        "label": "Cobertura",
+        "value": "1904–2026",
+        "source": "SQLite master"
+      },
+      {
+        "label": "Clima completo",
+        "value": "0",
+        "source": "earthquake_data_bundle"
+      }
     ],
-    "related_posts": ["chile-sismos-analytics"]
+    "related_posts": [
+      "chile-sismos-analytics"
+    ],
+    "featured": false,
+    "maturity": "Fase 1",
+    "visual": {
+      "tone": "amber",
+      "label": "Geospatial data",
+      "value": "171.340",
+      "unit": "eventos sísmicos primarios",
+      "flow": [
+        "CSN / USGS",
+        "ETL",
+        "FastAPI"
+      ],
+      "caption": "Integridad verificada · fase 1"
+    },
+    "cover": null,
+    "gallery": []
   },
   {
-    "slug": "dockscope", "name": "DockScope", "category": "Developer Tool · DevOps", "status": "v1.0.0", "tags": ["Python", "DevOps", "Docker"],
+    "slug": "dockscope",
+    "name": "DockScope",
+    "category": "Developer Tool · DevOps",
+    "status": "v1.0.0",
+    "tags": [
+      "Python",
+      "DevOps",
+      "Docker"
+    ],
     "summary": "TUI y CLI para inspeccionar contenedores Docker con logs, métricas, filtros, modo solo lectura por defecto y auditoría JSONL.",
-    "stack": ["Python", "Textual", "Rich", "Docker SDK", "Pytest", "GitHub Actions"], "metric": "TUI + CLI · 54 tests",
+    "stack": [
+      "Python",
+      "Textual",
+      "Rich",
+      "Docker SDK",
+      "Pytest",
+      "GitHub Actions"
+    ],
+    "metric": "TUI + CLI · 54 tests",
     "problem": "Diagnosticar contenedores con múltiples comandos de Docker fragmenta la información y aumenta el riesgo de ejecutar acciones destructivas por error.",
     "solution": "DockScope centraliza contenedores, detalle, logs y métricas en una TUI con filtros y una CLI scriptable. Las operaciones mutantes están deshabilitadas por defecto y requieren una bandera explícita y confirmación; toda operación queda en un JSONL de auditoría con permisos 0600.",
-    "architecture": ["Modelo ContainerInfo/ContainerStats sobre Docker SDK", "Capa docker_ops: listado, logs, stats y acciones", "TUI Textual con tabla, detalle, logs y métricas", "CLI Rich/JSON y auditoría append-only"],
-    "results": ["v1.0.0 pública en GitHub", "54 tests con Docker mockeado y 77% de cobertura", "Modo solo lectura por defecto y acciones opt-in", "Auditoría JSONL 0600 y CI con ruff, pytest y build"],
+    "architecture": [
+      "Modelo ContainerInfo/ContainerStats sobre Docker SDK",
+      "Capa docker_ops: listado, logs, stats y acciones",
+      "TUI Textual con tabla, detalle, logs y métricas",
+      "CLI Rich/JSON y auditoría append-only"
+    ],
+    "results": [
+      "v1.0.0 pública en GitHub",
+      "54 tests con Docker mockeado y 77% de cobertura",
+      "Modo solo lectura por defecto y acciones opt-in",
+      "Auditoría JSONL 0600 y CI con ruff, pytest y build"
+    ],
     "updated": "2026-12-11",
     "repo_url": "https://github.com/bi0punk/dockscope",
     "demo_url": "",
@@ -70,11 +219,45 @@
       "54 tests, 77% de cobertura y auditoría JSONL 0600"
     ],
     "metrics": [
-      {"label": "Versión", "value": "1.0.0", "source": "pyproject.toml"},
-      {"label": "Tests", "value": "54", "source": "pytest"},
-      {"label": "Cobertura", "value": "77%", "source": "pytest-cov"},
-      {"label": "LOC del paquete", "value": "1.190", "source": "wc -l"}
+      {
+        "label": "Versión",
+        "value": "1.0.0",
+        "source": "pyproject.toml"
+      },
+      {
+        "label": "Tests",
+        "value": "54",
+        "source": "pytest"
+      },
+      {
+        "label": "Cobertura",
+        "value": "77%",
+        "source": "pytest-cov"
+      },
+      {
+        "label": "LOC del paquete",
+        "value": "1.190",
+        "source": "wc -l"
+      }
     ],
-    "related_posts": ["dockscope-tui-docker"]
+    "related_posts": [
+      "dockscope-tui-docker"
+    ],
+    "featured": true,
+    "maturity": "Release pública",
+    "visual": {
+      "tone": "green",
+      "label": "Developer tooling",
+      "value": "54",
+      "unit": "pruebas automatizadas",
+      "flow": [
+        "CLI / TUI",
+        "docker_ops",
+        "Docker SDK"
+      ],
+      "caption": "77% de cobertura reportada"
+    },
+    "cover": null,
+    "gallery": []
   }
 ]

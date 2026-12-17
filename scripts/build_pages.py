@@ -113,7 +113,7 @@ def build_pages(base_url: str, output: Path) -> None:
             target.parent.mkdir(parents=True, exist_ok=True)
             target.write_bytes(body)
 
-        for folder in ("css", "fonts", "js"):
+        for folder in ("css", "fonts", "js", "images", "diagrams", "demos", "documents"):
             copy_assets(source / folder, artifact / "static" / folder)
         for asset in ("favicon.svg",):
             path = source / asset

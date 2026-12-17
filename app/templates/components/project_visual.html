@@ -1,0 +1,19 @@
+{% macro project_visual(project) -%}
+{% set visual = project.get('visual', {}) %}
+<div class="project-visual visual-{{ visual.get('tone', 'blue') }}" aria-label="Esquema de {{ project.name }}">
+  <div class="visual-top"><span><i></i> {{ visual.get('label', 'Arquitectura del proyecto') }}</span><span>{{ project.status }}</span></div>
+  {% if project.get('cover') %}
+  <img class="project-screenshot" src="{{ url_for('static', filename=project.cover.src) }}" alt="{{ project.cover.alt }}" loading="lazy" decoding="async">
+  {% else %}
+  <div class="visual-content">
+    <div class="visual-stat"><strong>{{ visual.get('value', project.metric) }}</strong><span>{{ visual.get('unit', 'Métrica del proyecto') }}</span></div>
+    {% if visual.get('flow') %}
+    <div class="visual-flow" aria-label="Flujo simplificado">
+      {% for node in visual.flow %}<span>{{ node }}</span>{% if not loop.last %}<b aria-hidden="true">→</b>{% endif %}{% endfor %}
+    </div>
+    {% endif %}
+  </div>
+  {% endif %}
+  <div class="visual-bottom"><span>{{ visual.get('caption', 'Resumen técnico') }}</span><span>↗</span></div>
+</div>
+{%- endmacro %}

@@ -1,4 +1,5 @@
 {% extends "base.html" %}
+{% from "components/project_card.html" import project_card with context %}
 {% block title %}Notas técnicas · {{ profile.name }}{% endblock %}
 {% block description %}Notas sobre Python, DevOps, Linux, datos e inteligencia artificial aplicada, escritas desde experiencia práctica.{% endblock %}
 {% block body %}
@@ -39,6 +40,7 @@
   <section class="post-list" aria-label="Artículos">
     {% for post in posts %}
     <article class="post-row"{% if static_export %} data-category="{{ post.category }}" data-search="{{ ([post.title, post.summary, post.category] + post.tags) | join(' ') }}"{% endif %}>
+      {% if post.get("cover") %}<a class="post-cover-thumb" href="{{ url_for('main.blog_detail', slug=post.slug) }}" aria-label="Leer {{ post.title }}"><img src="{{ url_for('static', filename=post.cover) }}" width="1200" height="630" loading="lazy" alt=""></a>{% endif %}
       <div class="post-content">
         <div class="post-meta">
           <span>{{ post.category }}</span>
@@ -65,21 +67,8 @@
       <div><p class="command-label">Proyectos</p><h2>Casos con código y resultados</h2></div>
       <p>Arquitectura, decisiones y métricas verificables.</p>
     </header>
-    <div class="project-grid">
-      {% for project in projects %}
-      <article class="project-card" data-tags="{{ project.tags | join(' ') }}">
-        <p class="project-category">{{ project.category }}</p>
-        <h3><a href="{{ url_for('main.project_detail', slug=project.slug) }}">{{ project.name }}</a></h3>
-        <p>{{ project.summary }}</p>
-        <ul class="tech-list" aria-label="Tecnologías">
-          {% for tech in project.stack[:6] %}<li>{{ tech }}</li>{% endfor %}
-        </ul>
-        <div class="card-footer">
-          <span>{{ project.metric }}{% if project.updated %} · {{ project.updated }}{% endif %}</span>
-          <a href="{{ url_for('main.project_detail', slug=project.slug) }}">Leer caso →</a>
-        </div>
-      </article>
-      {% endfor %}
+    <div class="project-grid showcase-grid">
+      {% for project in projects %}{{ project_card(project) }}{% endfor %}
     </div>
   </section>
   {% endif %}

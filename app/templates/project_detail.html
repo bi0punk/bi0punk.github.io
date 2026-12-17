@@ -1,4 +1,6 @@
 {% extends "base.html" %}
+{% from "components/project_visual.html" import project_visual with context %}
+{% block description %}{{ project.summary }}{% endblock %}
 {% block title %}{{ project.name }} · {{ profile.name }}{% endblock %}
 {% block body %}
 {% include "partials/topbar.html" %}
@@ -20,6 +22,8 @@
     {% endif %}
   </header>
 
+  <div class="case-visual">{{ project_visual(project) }}</div>
+  {% if project.get("metrics") %}<div class="case-metrics" aria-label="Métricas reportadas">{% for item in project.metrics %}<div class="case-metric"><strong>{{ item.value }}</strong><span>{{ item.label }}</span><small>Fuente: {{ item.source }}</small></div>{% endfor %}</div>{% endif %}
   <div class="case-layout">
     <div class="case-main">
       <section><h2>Contexto</h2><p>{{ project.problem }}</p></section>
@@ -47,9 +51,7 @@
           <dt>Métrica</dt><dd>{{ project.metric }}</dd>
           {% if project.get('updated') %}<dt>Actualizado</dt><dd>{{ project.updated }}</dd>{% endif %}
           <dt>Stack</dt><dd>{{ project.stack | join(', ') }}</dd>
-          {% for item in project.get('metrics', []) %}
-          <dt>{{ item.label }}</dt><dd>{{ item.value }}</dd>
-          {% endfor %}
+
         </dl>
       </div>
       {% if readme %}
@@ -65,6 +67,7 @@
     </aside>
   </div>
 
+  {% if project.get("gallery") %}<section class="content-section"><h2>Galería</h2>{% for item in project.gallery %}<figure><img src="{{ url_for('static', filename=item.src) }}" alt="{{ item.alt }}" loading="lazy"><figcaption>{{ item.alt }}</figcaption></figure>{% endfor %}</section>{% endif %}
   {% if readme %}
   <section id="documentacion" class="project-documentation">
     <header class="section-heading">

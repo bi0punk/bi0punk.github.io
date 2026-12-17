@@ -21,6 +21,15 @@ from .content import get_blog_posts, get_portfolio, render_markdown_body
 bp = Blueprint("main", __name__)
 
 
+def blog_posts():
+    posts = get_blog_posts(current_app.config["CONTENT_DIR"])
+    for post in posts:
+        cover = f"generated/blog/{post['slug']}/cover-1200x630.png"
+        if (Path(current_app.static_folder) / cover).is_file():
+            post["cover"] = cover
+    return posts
+
+
 def portfolio_data():
     return get_portfolio(current_app.config["CONTENT_DIR"])
 
@@ -39,9 +48,12 @@ def project_readme(project: dict) -> dict | None:
 @bp.get("/")
 def index():
     profile, projects = portfolio_data()
-    posts = get_blog_posts(current_app.config["CONTENT_DIR"])[:3]
+    posts = blog_posts()[:3]
     return render_template(
-        "index.html", profile=profile, projects=projects, posts=posts
+        "index.html",
+        profile=profile,
+        projects=sorted(projects, key=lambda p: not p.get("featured", False)),
+        posts=posts,
     )
 
 
@@ -66,7 +78,7 @@ def project_detail(slug: str):
 @bp.get("/blog")
 def blog_index():
     profile, projects = portfolio_data()
-    posts = get_blog_posts(current_app.config["CONTENT_DIR"])
+    posts = blog_posts()
     query = request.args.get("q", "").strip().lower()
     category = request.args.get("category", "").strip()
     if query:
@@ -190,7 +202,7 @@ def projects_api():
 
 @bp.get("/health")
 def health():
-    return jsonify(status="ok", service="portfolio", version="3.2.0")
+    return jsonify(status="ok", service="portfolio", version="4.0.0")
 
 
 @bp.app_errorhandler(404)

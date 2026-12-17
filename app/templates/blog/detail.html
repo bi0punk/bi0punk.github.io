@@ -20,6 +20,7 @@
     <ul class="tag-list">{% for tag in post.tags %}<li>#{{ tag }}</li>{% endfor %}</ul>
   </header>
 
+  {% if cover %}<img class="article-cover" src="{{ url_for('static', filename=cover) }}" width="1200" height="630" alt="Portada de {{ post.title }}">{% endif %}
   <div class="article-layout">
     <aside class="article-toc">
       <div class="toc-panel"><span>En esta nota</span>{{ post.toc }}</div>

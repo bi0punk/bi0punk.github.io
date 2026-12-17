@@ -1,0 +1,13 @@
+{% macro note_card(post) -%}
+<article class="note-card editorial-card">
+  {% if post.get('cover') %}
+  <a href="{{ url_for('main.blog_detail', slug=post.slug) }}" class="note-cover" aria-label="Leer {{ post.title }}"><img src="{{ url_for('static', filename=post.cover) }}" width="1200" height="630" alt="" loading="lazy" decoding="async"></a>
+  {% endif %}
+  <div class="note-content">
+    <div class="post-meta"><span>{{ post.category }}</span><time datetime="{{ post.published }}">{{ post.published.strftime('%d.%m.%Y') }}</time></div>
+    <h3><a href="{{ url_for('main.blog_detail', slug=post.slug) }}">{{ post.title }}</a></h3>
+    <p>{{ post.summary }}</p>
+    <a class="text-link" href="{{ url_for('main.blog_detail', slug=post.slug) }}">Leer nota ↗ <small>{{ post.reading_time }} min</small></a>
+  </div>
+</article>
+{%- endmacro %}

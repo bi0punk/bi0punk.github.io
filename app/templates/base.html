@@ -11,6 +11,8 @@
   <link rel="alternate" type="application/rss+xml" title="Notas técnicas" href="{{ url_for('main.blog_feed') }}">
   <title>{% block title %}{{ profile.name if profile else 'Portafolio' }} · Python / DevOps / Datos{% endblock %}</title>
   <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/portfolio.css') }}">
+  {% if request.endpoint and request.endpoint.startswith("main.") %}<script src="{{ url_for('static', filename='js/theme-init.js') }}"></script>{% endif %}
   {% block head %}{% endblock %}
 </head>
 <body>

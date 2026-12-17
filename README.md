@@ -1,8 +1,8 @@
-# Portfolio Flask v3.2
+# Portfolio Flask v4.0.0
 
-Portafolio técnico-corporativo con Flask, modo claro/oscuro automático y un laboratorio editorial híbrido Markdown + Quarto.
+Portafolio técnico-corporativo con Flask, selector de tema claro/oscuro y un laboratorio editorial híbrido Markdown + Quarto.
 
-La interfaz v3.2 prioriza claridad y evidencia: tipografía IBM Plex Sans + JetBrains Mono, superficies planas, un solo acento, navegación simple y contenido verificable. Sin fondos 3D, terminal falsa ni efectos de neón.
+La interfaz v4.0 prioriza jerarquía visual y evidencia: tipografía IBM Plex Sans + JetBrains Mono, proyectos visuales, métricas destacadas, navegación simple y contenido verificable. Sin fondos 3D, terminal falsa ni efectos de neón.
 
 ## Diagrama de funcionamiento
 
@@ -51,7 +51,7 @@ quarto_engine/       # pipeline, runner, scanner, publisher, storage (Quarto)
 deploy/ docker/      # Docker endurecido + Gunicorn
 ```
 
-- Diseño claro/oscuro automático con `prefers-color-scheme`.
+- Diseño público oscuro por defecto con selector de tema claro/oscuro.
 - Navegación pública: trabajo seleccionado, capacidades, notas técnicas y contacto.
 - Casos de estudio con contexto, arquitectura, resultados y ficha de proyecto.
 - Notas técnicas Markdown con buscador en vivo, categorías, tabla de contenidos, relacionados y RSS.
@@ -135,7 +135,7 @@ Las portadas se generan en 1200×630 y 1080×1080. El pipeline nunca publica dir
 
 - Sin WebGL ni fondos animados: solo CSS y JavaScript mínimo.
 - Fuentes locales: IBM Plex Sans (woff2) y JetBrains Mono.
-- Modo claro/oscuro automático; sin botón de temas ni `localStorage`.
+- Selector claro/oscuro persistente con `localStorage` y fallback seguro si no está disponible.
 - Navegación móvil con estado `aria-expanded` y cierre con Escape.
 - Foco visible, enlaces semánticos y respeto por `prefers-reduced-motion`.
 
@@ -184,3 +184,23 @@ quieres simular un sitio publicado en la raíz.
 ## Producción
 
 El contenedor ejecuta Gunicorn como usuario sin privilegios, con filesystem de solo lectura y health check. En un servidor público se recomienda ubicar Nginx o Caddy delante del puerto 8000 para TLS, compresión y caché de assets.
+
+## Rediseño 4.0.0
+
+La portada usa un sistema visual técnico de contraste alto, tema oscuro inicial
+y selector persistente de tema claro/oscuro. Las métricas y los diagramas son
+resúmenes del contenido reportado, no capturas simuladas ni telemetría en tiempo real.
+
+### Personalizar recursos
+
+- En `content/projects.json`, configura `featured`, `maturity`, `visual`,
+  `cover` y `gallery`. Para una captura real utiliza
+  `"cover": {"src": "images/projects/slug/cover.webp", "alt": "Descripción"}`.
+- Guarda imágenes en `app/static/images/`, diagramas en `app/static/diagrams/` y
+  documentos públicos (CV) en `app/static/documents/`. La exportación los incluye.
+  Todo archivo en estos directorios será público: elimina material sensible.
+- Para mostrar el CV, configura `cv_path` en `content/profile.json` con la ruta
+  relativa a static, por ejemplo `documents/cv.pdf`. Completa correo y LinkedIn
+  únicamente con tus enlaces reales.
+- El panel editorial y los pipelines Quarto/Markdown siguen funcionando en Flask.
+  Las páginas de GitHub Pages permanecen estáticas.

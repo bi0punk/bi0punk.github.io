@@ -1,35 +1,58 @@
 (() => {
   "use strict";
-
   document.getElementById("year")?.append(String(new Date().getFullYear()));
-
   const topbar = document.querySelector(".topbar");
   const navToggle = document.getElementById("nav-toggle");
   const nav = document.getElementById("site-nav");
   if (topbar && navToggle && nav) {
-    const setOpen = (open) => {
+    const setOpen = open => {
       topbar.classList.toggle("nav-open", open);
       navToggle.setAttribute("aria-expanded", String(open));
     };
-    navToggle.addEventListener("click", () => {
-      setOpen(!topbar.classList.contains("nav-open"));
-    });
-    nav.querySelectorAll("a").forEach((link) => {
-      link.addEventListener("click", () => setOpen(false));
-    });
-    document.addEventListener("keydown", (event) => {
-      if (event.key === "Escape") setOpen(false);
+    navToggle.addEventListener("click", () => setOpen(!topbar.classList.contains("nav-open")));
+    nav.querySelectorAll("a").forEach(link => link.addEventListener("click", () => setOpen(false)));
+    document.addEventListener("keydown", event => { if (event.key === "Escape") setOpen(false); });
+  }
+  const themeToggle = document.getElementById("theme-toggle");
+  if (themeToggle) {
+    const sync = () => {
+      const dark = document.documentElement.dataset.theme === "dark";
+      themeToggle.textContent = dark ? "☀ Claro" : "☾ Oscuro";
+      themeToggle.setAttribute("aria-pressed", String(dark));
+    };
+    sync();
+    themeToggle.addEventListener("click", () => {
+      const theme = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
+      document.documentElement.dataset.theme = theme;
+      try { localStorage.setItem("portfolio-theme", theme); } catch (_) {}
+      sync();
     });
   }
-
-  document.querySelectorAll(".filter").forEach((button) => {
-    button.addEventListener("click", () => {
-      document.querySelectorAll(".filter").forEach((item) => item.classList.remove("active"));
-      button.classList.add("active");
-      const filter = button.dataset.filter;
-      document.querySelectorAll(".project-card").forEach((card) => {
-        card.hidden = filter !== "all" && !card.dataset.tags.includes(filter);
-      });
+  const filters = [...document.querySelectorAll(".filter[data-filter]")];
+  const cards = [...document.querySelectorAll(".project-card[data-tags]")];
+  const count = document.getElementById("project-count");
+  const empty = document.getElementById("project-empty");
+  if (!filters.length) return;
+  const applyFilter = filter => {
+    const active = filters.find(b => b.dataset.filter === filter) || filters[0];
+    filters.forEach(b => {
+      b.classList.toggle("active", b === active);
+      b.setAttribute("aria-pressed", String(b === active));
     });
-  });
+    let visible = 0;
+    cards.forEach(card => {
+      card.hidden = active.dataset.filter !== "all" && !card.dataset.tags.split(/\s+/).includes(active.dataset.filter);
+      if (!card.hidden) visible++;
+    });
+    if (count) count.textContent = visible + (visible === 1 ? " proyecto" : " proyectos");
+    if (empty) empty.hidden = visible !== 0;
+  };
+  filters.forEach(button => button.addEventListener("click", () => {
+    const filter = button.dataset.filter;
+    const url = new URL(location.href);
+    if (filter === "all") url.searchParams.delete("area"); else url.searchParams.set("area", filter);
+    history.replaceState(null, "", url);
+    applyFilter(filter);
+  }));
+  applyFilter(new URLSearchParams(location.search).get("area"));
 })();

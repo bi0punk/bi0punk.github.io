@@ -17,51 +17,204 @@
       "area": "Datos",
       "name": "Pipelines de datos confiables",
       "summary": "Ingesta, normalización y deduplicación con trazabilidad para que los datos lleguen completos y reproducibles a analítica y dashboards.",
-      "deliverables": ["Collectors incrementales e idempotentes", "Backfill, control de calidad y datasets de referencia", "Modelo SQLite/PostgreSQL listo para consulta"],
-      "stack": ["Python", "SQL", "SQLite", "PostgreSQL", "Pandas"]
+      "deliverables": [
+        "Collectors incrementales e idempotentes",
+        "Backfill, control de calidad y datasets de referencia",
+        "Modelo SQLite/PostgreSQL listo para consulta"
+      ],
+      "stack": [
+        "Python",
+        "SQL",
+        "SQLite",
+        "PostgreSQL",
+        "Pandas"
+      ]
     },
     {
       "area": "DevOps",
       "name": "Despliegues automatizados",
       "summary": "Pipelines idempotentes con configuración por entorno, respaldos, health checks y rollback para reducir el riesgo en cada entrega.",
-      "deliverables": ["CI/CD en GitLab o GitHub Actions", "Ansible, Docker y configuración por ambiente", "Validación post-deploy y rollback verificable"],
-      "stack": ["GitLab CI", "GitHub Actions", "Ansible", "Docker", "Nginx"]
+      "deliverables": [
+        "CI/CD en GitLab o GitHub Actions",
+        "Ansible, Docker y configuración por ambiente",
+        "Validación post-deploy y rollback verificable"
+      ],
+      "stack": [
+        "GitLab CI",
+        "GitHub Actions",
+        "Ansible",
+        "Docker",
+        "Nginx"
+      ]
     },
     {
       "area": "SRE",
       "name": "Observabilidad y causa raíz",
       "summary": "Revisión de logs, métricas y alertas para pasar del síntoma a la causa: qué cambió, cuándo y por qué.",
-      "deliverables": ["Correlación de logs y eventos", "Alertas y health checks accionables", "Runbooks y análisis post-incidente"],
-      "stack": ["Linux", "Docker", "Logs", "Métricas", "Bash"]
+      "deliverables": [
+        "Correlación de logs y eventos",
+        "Alertas y health checks accionables",
+        "Runbooks y análisis post-incidente"
+      ],
+      "stack": [
+        "Linux",
+        "Docker",
+        "Logs",
+        "Métricas",
+        "Bash"
+      ]
     },
     {
       "area": "Automatización",
       "name": "Operación sin trabajo manual",
       "summary": "Scripts y jobs que eliminan tareas repetitivas: backups, reportes, integraciones y procesos programados.",
-      "deliverables": ["Automatización de backups y tareas programadas", "Integraciones entre APIs y sistemas internos", "Validación y logs de cada ejecución"],
-      "stack": ["Python", "Bash", "PowerShell", "Playwright", "systemd"]
+      "deliverables": [
+        "Automatización de backups y tareas programadas",
+        "Integraciones entre APIs y sistemas internos",
+        "Validación y logs de cada ejecución"
+      ],
+      "stack": [
+        "Python",
+        "Bash",
+        "PowerShell",
+        "Playwright",
+        "systemd"
+      ]
     },
     {
       "area": "Backend",
       "name": "Aplicaciones Python mantenibles",
       "summary": "APIs y backoffice con Flask, FastAPI o Django, diseño modular, pruebas y foco en mantenibilidad.",
-      "deliverables": ["APIs REST y paneles internos", "Modelado de datos y migraciones", "Tests, linting y empaquetado"],
-      "stack": ["Python", "Flask", "FastAPI", "Django", "PostgreSQL", "Pytest"]
+      "deliverables": [
+        "APIs REST y paneles internos",
+        "Modelado de datos y migraciones",
+        "Tests, linting y empaquetado"
+      ],
+      "stack": [
+        "Python",
+        "Flask",
+        "FastAPI",
+        "Django",
+        "PostgreSQL",
+        "Pytest"
+      ]
     },
     {
       "area": "IA aplicada",
       "name": "IA con evidencia y trazabilidad",
       "summary": "RAG, OCR y LLM locales con evaluación, citas de fuente y fallback determinístico; sin respuestas sin evidencia.",
-      "deliverables": ["Búsqueda híbrida y recuperación trazable", "OCR y extracción documental", "Evaluación con casos reales y fallback"],
-      "stack": ["Python", "RAG", "OCR", "LLM locales", "ChromaDB", "scikit-learn"]
+      "deliverables": [
+        "Búsqueda híbrida y recuperación trazable",
+        "OCR y extracción documental",
+        "Evaluación con casos reales y fallback"
+      ],
+      "stack": [
+        "Python",
+        "RAG",
+        "OCR",
+        "LLM locales",
+        "ChromaDB",
+        "scikit-learn"
+      ]
     }
   ],
   "skills": [
-    {"icon": "PY", "name": "Python & Backend", "items": ["Python", "Flask", "Django", "FastAPI", "REST APIs", "SQLAlchemy"]},
-    {"icon": "OP", "name": "DevOps & SRE", "items": ["Linux", "Docker", "GitLab CI/CD", "Ansible", "Nginx", "IIS", "Kubernetes"]},
-    {"icon": "DB", "name": "Datos", "items": ["PostgreSQL", "SQL Server", "SQLite", "Pandas", "ETL", "Dashboards"]},
-    {"icon": "AI", "name": "IA aplicada", "items": ["RAG", "LLM locales", "OCR", "OpenCV", "YOLO", "Evaluación"]},
-    {"icon": "SH", "name": "Automatización", "items": ["Bash", "PowerShell", "Playwright", "Jobs", "Integraciones", "Observabilidad"]},
-    {"icon": "SC", "name": "Seguridad", "items": ["Hardening", "SSL/TLS", "CVE", "Qualys", "Gestión de secretos", "Auditoría"]}
+    {
+      "icon": "PY",
+      "name": "Python & Backend",
+      "items": [
+        "Python",
+        "Flask",
+        "Django",
+        "FastAPI",
+        "REST APIs",
+        "SQLAlchemy"
+      ]
+    },
+    {
+      "icon": "OP",
+      "name": "DevOps & SRE",
+      "items": [
+        "Linux",
+        "Docker",
+        "GitLab CI/CD",
+        "Ansible",
+        "Nginx",
+        "IIS",
+        "Kubernetes"
+      ]
+    },
+    {
+      "icon": "DB",
+      "name": "Datos",
+      "items": [
+        "PostgreSQL",
+        "SQL Server",
+        "SQLite",
+        "Pandas",
+        "ETL",
+        "Dashboards"
+      ]
+    },
+    {
+      "icon": "AI",
+      "name": "IA aplicada",
+      "items": [
+        "RAG",
+        "LLM locales",
+        "OCR",
+        "OpenCV",
+        "YOLO",
+        "Evaluación"
+      ]
+    },
+    {
+      "icon": "SH",
+      "name": "Automatización",
+      "items": [
+        "Bash",
+        "PowerShell",
+        "Playwright",
+        "Jobs",
+        "Integraciones",
+        "Observabilidad"
+      ]
+    },
+    {
+      "icon": "SC",
+      "name": "Seguridad",
+      "items": [
+        "Hardening",
+        "SSL/TLS",
+        "CVE",
+        "Qualys",
+        "Gestión de secretos",
+        "Auditoría"
+      ]
+    }
+  ],
+  "hero_title": "Ingeniería para sistemas confiables.",
+  "cv_path": "",
+  "domains": [
+    {
+      "symbol": "01",
+      "name": "Software Engineering",
+      "description": "Python · APIs · automatización"
+    },
+    {
+      "symbol": "02",
+      "name": "DevOps & SRE",
+      "description": "Infraestructura · CI/CD · observabilidad"
+    },
+    {
+      "symbol": "03",
+      "name": "Data Engineering",
+      "description": "Pipelines · SQL · calidad de datos"
+    },
+    {
+      "symbol": "04",
+      "name": "Applied AI",
+      "description": "ML · LLM locales · RAG"
+    }
   ]
 }
